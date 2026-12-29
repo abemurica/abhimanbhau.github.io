@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{- partial "blog-head.html" . -}}
+</head>
+<body>
+{{- partial "blog-header.html" . -}}
+
+<main class="site-main">
+  <div class="article-shell no-toc">
+    <article class="prose reveal">
+      <header class="article-header">
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="article-desc">{{ . }}</p>
+        {{- end }}
+      </header>
+      <div>
+        {{ .Content }}
+      </div>
+    </article>
+  </div>
+</main>
+
+{{- partial "blog-footer.html" . -}}
+</body>
+</html>

@@ -1,0 +1,18 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.author }} — {{ .Site.Params.description }}
+
+This site publishes systems engineering, infrastructure, performance profiling, and low-level debugging articles.
+
+## Main pages
+
+- [Resume]({{ .Site.BaseURL }})
+- [Blog index]({{ "/post/" | absURL }})
+- [About]({{ "/about/" | absURL }})
+- [RSS feed]({{ "/index.xml" | absURL }})
+
+## Articles
+
+{{- range (where .Site.RegularPages "Section" "post").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}

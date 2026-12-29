@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{- partial "blog-head.html" . -}}
+</head>
+<body>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+{{- partial "blog-header.html" . -}}
+
+{{- $hasToc := and (ne .Params.toc false) (gt (len .TableOfContents) 80) -}}
+
+<main class="site-main">
+  <div class="article-shell{{ if not $hasToc }} no-toc{{ end }}">
+    <article class="prose reveal" itemscope itemtype="https://schema.org/BlogPosting">
+      <header class="article-header">
+        <a class="back-link" href="/post/">&larr; All posts</a>
+        <h1 itemprop="headline">{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="article-desc" itemprop="description">{{ . }}</p>
+        {{- end }}
+        <div class="article-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}" itemprop="datePublished">{{ .Date.Format "January 2, 2006" }}</time>
+          <span>&middot;</span>
+          <span>{{ .ReadingTime }} min read</span>
+          <span>&middot;</span>
+          <span>{{ .WordCount }} words</span>
+          {{- with .Params.categories }}
+          <span>&middot;</span>
+          <span>{{ index . 0 }}</span>
+          {{- end }}
+        </div>
+        {{- with .Params.tags }}
+        <div class="tag-row">
+          {{- range first 8 . }}
+          <a class="tag-chip" href="{{ printf "/tags/%s/" (. | urlize) }}">#{{ . }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </header>
+
+      {{- if $hasToc }}
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        {{ .TableOfContents }}
+      </details>
+      {{- end }}
+
+      <div itemprop="articleBody">
+        {{ .Content }}
+      </div>
+
+      {{- $prev := .PrevInSection -}}
+      {{- $next := .NextInSection -}}
+      {{- if or $prev $next }}
+      <nav class="post-pager" aria-label="Adjacent posts">
+        {{- if $prev }}
+        <a class="pager-link prev" href="{{ $prev.RelPermalink }}">
+          <span class="pager-label">&larr; Older</span>
+          <span class="pager-title">{{ $prev.Title }}</span>
+        </a>
+        {{- else }}<div></div>{{- end }}
+        {{- if $next }}
+        <a class="pager-link next" href="{{ $next.RelPermalink }}">
+          <span class="pager-label">Newer &rarr;</span>
+          <span class="pager-title">{{ $next.Title }}</span>
+        </a>
+        {{- end }}
+      </nav>
+      {{- end }}
+    </article>
+
+    {{- if $hasToc }}
+    <aside class="toc-aside reveal reveal-delay-1" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      {{ .TableOfContents }}
+    </aside>
+    {{- end }}
+  </div>
+</main>
+
+{{- partial "blog-footer.html" . -}}
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{- partial "blog-head.html" . -}}
+</head>
+<body>
+{{- partial "blog-header.html" . -}}
+
+<main class="site-main">
+  <section class="list-hero reveal">
+    <div class="eyebrow">Engineering notes &amp; performance write-ups</div>
+    <h1>Writing</h1>
+    <p>Systems engineering, infrastructure, performance profiling, and debugging notes.</p>
+  </section>
+
+  {{- $posts := .Pages.ByDate.Reverse -}}
+  {{- $cats := slice -}}
+  {{- range $posts -}}
+    {{- range .Params.categories -}}
+      {{- $c := . | lower -}}
+      {{- if not (in $cats $c) -}}{{- $cats = $cats | append $c -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  <div class="filter-bar reveal reveal-delay-1">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="search" id="postSearch" class="search-input" placeholder="Filter posts by title, topic, or tag..." aria-label="Filter blog posts">
+    </div>
+    <div class="cat-pills" role="group" aria-label="Filter by category">
+      <button type="button" class="cat-pill active" data-cat="all">all ({{ len $posts }})</button>
+      {{- range first 6 ($cats | sort) }}
+      <button type="button" class="cat-pill" data-cat="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="post-grid reveal reveal-delay-2">
+    {{- range $posts -}}
+      {{- $catList := "" -}}
+      {{- range .Params.categories -}}{{- $catList = printf "%s|%s|" $catList (. | lower) -}}{{- end -}}
+      {{- $tagList := "" -}}
+      {{- range .Params.tags -}}{{- $tagList = printf "%s %s" $tagList (. | lower) -}}{{- end -}}
+      {{- $summary := .Description | default (.Summary | plainify | truncate 165) -}}
+      <a class="post-card" href="{{ .RelPermalink }}"
+         data-title="{{ .Title | lower }}"
+         data-desc="{{ $summary | lower }}"
+         data-cats="{{ $catList }}"
+         data-tags="{{ $tagList }}">
+        <div>
+          <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <span>&middot;</span>
+            <span>{{ .ReadingTime }} min read</span>
+            {{- with .Params.categories }}
+            <span class="cat-badge">{{ index . 0 }}</span>
+            {{- end }}
+          </div>
+          <h2>{{ .Title }}</h2>
+          <p>{{ $summary }}</p>
+        </div>
+        <div class="card-foot">
+          <span>{{ .WordCount }} words</span>
+          <span class="card-arrow" aria-hidden="true">Read &rarr;</span>
+        </div>
+      </a>
+    {{- end -}}
+  </div>
+
+  <div id="emptyState" class="empty-state">No posts match that filter.</div>
+</main>
+
+{{- partial "blog-footer.html" . -}}
+</body>
+</html>

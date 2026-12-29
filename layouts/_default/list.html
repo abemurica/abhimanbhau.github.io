@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{- partial "blog-head.html" . -}}
+</head>
+<body>
+{{- partial "blog-header.html" . -}}
+
+<main class="site-main">
+  <section class="list-hero reveal">
+    <a class="back-link" href="/post/">&larr; All posts</a>
+    <div class="eyebrow">{{ .Kind }}</div>
+    <h1>{{ .Title }}</h1>
+  </section>
+
+  <div class="post-grid reveal reveal-delay-1">
+    {{- range .Pages.ByDate.Reverse }}
+    {{- $summary := .Description | default (.Summary | plainify | truncate 160) -}}
+    <a class="post-card" href="{{ .RelPermalink }}">
+      <div>
+        <div class="post-meta">
+          {{- if not .Date.IsZero }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{- end }}
+          {{- if .IsPage }}
+          <span>&middot;</span>
+          <span>{{ .ReadingTime }} min read</span>
+          {{- end }}
+        </div>
+        <h2>{{ .Title }}</h2>
+        {{- with $summary }}<p>{{ . }}</p>{{- end }}
+      </div>
+      <div class="card-foot">
+        <span>{{ if .IsPage }}{{ .WordCount }} words{{ else }}{{ len .Pages }} posts{{ end }}</span>
+        <span class="card-arrow" aria-hidden="true">Open &rarr;</span>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+</main>
+
+{{- partial "blog-footer.html" . -}}
+</body>
+</html>
