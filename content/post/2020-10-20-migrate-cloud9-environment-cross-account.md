@@ -16,18 +16,19 @@ tags:
 - Ubuntu
 - ubuntu cloud9
 - cross account
-title: Migrate Ubuntu based Cloud9 instance across AWS accounts
+title: Migrate Ubuntu-based Cloud9 instance across AWS accounts
 toc: true
 ---
 
-## Migrate Ubuntu based Cloud9 instance across AWS accounts
+## Migrate an Ubuntu-based Cloud9 instance across AWS accounts
 
-Steps mentioned in the article at [migration guide](https://blog.ilearnaws.com/2020/07/25/how-do-i-move-a-cloud9-environment-from-one-aws-account-to-another/ ) do not work for Ubuntu based Cloud9 instances. Root volume is mounted at '/dev/sda1'. If you follow the steps from the article and change mount point from 'dev/xvda' to '/dev/sda1' but Cloud9 Console will stay stuck
-    on connecting and fail after a while.
+The steps in this [migration guide](https://blog.ilearnaws.com/2020/07/25/how-do-i-move-a-cloud9-environment-from-one-aws-account-to-another/) do not work for Ubuntu-based Cloud9 instances. On Ubuntu, the root volume is mounted at `/dev/sda1`. Even if you adjust the mount point from `/dev/xvda` to `/dev/sda1`, the Cloud9 console gets stuck on connecting and times out.
 
-1. Create AMI from the existing EC2 instance and modify its permissions to allow access from second account.
-2. Launch new EC2 instance from the EC2 console from second account using the AMI. Please select a available KeyPair or create a new one.
-3. Connect to the newly launched EC2 instance from your PC.
-4. Launch Cloud9 Console from the new account and select 'Create and run in remote server', copy the public RSA key and  paste it in '~/.ssh/authorized_keys' file on the new instance.
-5. In the advanced settings, choose environment path as '~/enviroment'.
-6. After clicking Next step, Cloud9 will try to connect to your instance and if successful, will launch the Cloud9 console with all the previous projects intact. 
+Use these steps instead:
+
+1. Create an AMI from the existing EC2 instance and update its permissions to share it with the second AWS account.
+2. In the second account's EC2 console, launch a new EC2 instance from that AMI. Select an existing key pair or create a new one.
+3. Connect to the new EC2 instance from your machine.
+4. Open the Cloud9 console in the new account, choose "Create and run in remote server", copy the public RSA key, and append it to `~/.ssh/authorized_keys` on the new instance.
+5. Under advanced settings, set the environment path to `~/environment`.
+6. Click Next step. Cloud9 connects to the instance and opens with your previous projects intact.

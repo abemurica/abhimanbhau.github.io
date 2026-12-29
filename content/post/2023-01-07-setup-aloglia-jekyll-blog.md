@@ -6,55 +6,38 @@ seo:
   date_modified: 2023-01-07 21:00:00 -0600
 tags:
 - jekyll
-- github
-- jekyll blog
-- algolia search setup jekyll
-- jekyll github pages
-- minimal mistakes algolia
-title: Seamless Algolia Search Integration for Jekyll Blogs on GitHub Pages
+- algolia
+- github pages
+- github actions
+title: Adding Algolia search to a Jekyll blog on GitHub Pages
 toc: true
 ---
 
-## Elevate Your Jekyll Blog: Integrating Algolia Search with GitHub Pages
+GitHub Pages serves Jekyll blogs as static HTML, so full-text search needs an external index. Algolia's free tier covers personal blogs, and a GitHub Action can update the index on every push.
 
-For content creators and developers maintaining a blog on GitHub Pages with Jekyll, providing a fast and efficient search experience is paramount. This guide will walk you through the process of integrating Algolia, a powerful hosted search API, into your Jekyll blog, ensuring your readers can quickly find the content they need. We'll cover everything from setting up your Algolia account to automating the indexing process with GitHub Actions.
+## Why Jekyll on GitHub Pages
 
-### Why Choose Jekyll for Your Blog?
+Jekyll compiles Markdown into static HTML, which loads fast and requires no database or backend server. Hosting it on GitHub Pages gives you free static hosting, Git version control for posts, Liquid templates and HTML includes for layouts, and build pipeline support for Sass, JavaScript minification, and image compression.
 
-Jekyll, a static site generator, offers numerous advantages for blogging, especially when hosted on GitHub Pages:
+## Step 1: set up an Algolia account
 
-*   **Simplicity and Speed:** Write content in Markdown, and Jekyll transforms it into a static website, which is inherently fast and secure.
-*   **Version Control:** Leverage Git for content management, allowing for easy collaboration, history tracking, and rollbacks.
-*   **Cost-Effective Hosting:** GitHub Pages provides free, reliable hosting for your Jekyll site.
-*   **Flexibility:** Utilize templating languages (Liquid) and HTML includes to create dynamic layouts and reuse components.
-*   **Automation:** Easily integrate build tools for tasks like Sass compilation, JavaScript minification, image compression, and more.
+1. Sign up at [Algolia](https://www.algolia.com/) (you can log in with GitHub).
+2. Create a new application in the Algolia dashboard. The free tier covers personal blogs.
+3. Copy these values from the dashboard:
+   * Application ID
+   * Index Name (you choose this, such as `blog_posts` or `search_index`)
+   * Search-Only API Key (safe to expose in frontend code)
+   * Admin API Key (private; never commit this to your repository)
 
-Jekyll is an excellent choice for small to medium-sized sites that require continuous content updates without the overhead of a full-fledged Content Management System (CMS).
+## Step 2: set up your Jekyll blog on GitHub Pages
 
-### Step 1: Setting Up Your Algolia Account
+If you do not have a Jekyll site yet, create a GitHub repository named `your-github-username.github.io` and follow GitHub's guide on [creating a GitHub Pages site with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll).
 
-Algolia will power the search functionality of your blog. Follow these steps to get started:
+This blog uses the [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/), which includes built-in Algolia search templates.
 
-1.  **Create an Algolia Account:** Visit [Algolia's website](https://www.algolia.com/) and sign up. You can often use your GitHub account for quick registration.
-2.  **Create Your First Application:** Once logged in, navigate to your Algolia dashboard and create a new application. Choose a descriptive name for your application.
-3.  **Free Tier Benefits:** For personal blogs, Algolia's free tier typically offers generous limits that are more than sufficient.
-4.  **Record API Credentials:** Crucially, make a note of the following from your Algolia dashboard:
-    *   **Application ID**
-    *   **Index Name** (you'll define this, e.g., `blog_posts` or `search_index`)
-    *   **Search-Only API Key** (This key is safe to expose in your frontend configuration)
-    *   **Admin API Key** (This key is highly sensitive and *must never* be exposed publicly. We will use it securely with GitHub Actions).
+## Step 3: configure Algolia in `_config.yml`
 
-### Step 2: Establishing Your Jekyll Blog on GitHub Pages
-
-If you don't already have a Jekyll blog hosted on GitHub Pages, here's a quick overview:
-
-1.  **Repository Naming Convention:** Create a new GitHub repository with the name `your-github-username.github.io`. This special naming convention automatically enables GitHub Pages for your repository.
-2.  **Basic Jekyll Setup:** For detailed instructions on setting up a basic Jekyll blog, refer to the official GitHub Pages documentation: [Creating a GitHub Pages site with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll).
-3.  **Theme Choice (Optional but Recommended):** I personally use the [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/) for this blog. It's highly customizable and, importantly, often comes with Algolia search integration built-in, simplifying the setup process significantly.
-
-### Step 3: Configuring Algolia Search in Your Jekyll Blog
-
-Now, let's tell your Jekyll blog how to interact with Algolia. Open your blog's `_config.yml` file and add the following configuration. Remember to replace the placeholders with your actual Algolia credentials:
+Add your Algolia settings to `_config.yml`, replacing the placeholders with your values:
 
 ```yaml
 search_provider: algolia
@@ -68,77 +51,51 @@ algolia:
   # Add any other files or directories you want to exclude from indexing
 ```
 
-**Important Security Note:** Always use your **Search-Only API Key** in `_config.yml`. This key only allows searching and cannot modify your Algolia index, making it safe for public exposure in your static site's JavaScript.
+Use your Search-Only API Key here. This key is embedded in your site's public JavaScript and can only run search queries.
 
-### Step 4: Automating Indexing with GitHub Actions
+## Step 4: automate indexing with GitHub Actions
 
-To keep your Algolia search index up-to-date with your latest blog posts, we'll use GitHub Actions to automatically push new content to Algolia whenever you commit changes to your repository.
+Create `.github/workflows/algolia-indexing.yml` in the root of your repository:
 
-1.  **Create Workflow Directory:** In the root of your Jekyll blog repository, create the following directory structure: `.github/workflows/`.
-2.  **Create Workflow File:** Inside the `workflows` directory, create a new YAML file (e.g., `algolia-indexing.yml`) and add the following content:
+```yaml
+name: Algolia Indexing
 
-    ```yaml
-    name: Algolia Indexing
+on:
+  push:
+    branches:
+      - main # Or master, depending on your default branch
 
-    on:
-      push:
-        branches:
-          - main # Or master, depending on your default branch
+jobs:
+  index_algolia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
 
-    jobs:
-      index_algolia:
-        runs-on: ubuntu-latest
-        steps:
-          - name: Checkout code
-            uses: actions/checkout@v2
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1' # Or your Jekyll's Ruby version
+          bundler-cache: true
 
-          - name: Setup Ruby
-            uses: ruby/setup-ruby@v1
-            with:
-              ruby-version: '3.1' # Or your Jekyll's Ruby version
-              bundler-cache: true
+      - name: Algolia Jekyll Bootstrap Action
+        uses: abhimanbhau/algolia-jekyll-bootstrap@v1
+        with:
+          API_KEY: '${{ secrets.ALGOLIA_ADMIN_API_KEY }}'
+          # Ensure your _config.yml has the correct application_id and index_name
+```
 
-          - name: Algolia Jekyll Bootstrap Action
-            uses: abhimanbhau/algolia-jekyll-bootstrap@v1
-            with:
-              API_KEY: '${{ secrets.ALGOLIA_ADMIN_API_KEY }}'
-              # Ensure your _config.yml has the correct application_id and index_name
-    ```
+On every push to `main`, this workflow checks out the repository on `ubuntu-latest`, installs Ruby 3.1 with Bundler caching, and runs [`abhimanbhau/algolia-jekyll-bootstrap@v1`](https://github.com/abhimanbhau/algolia-jekyll-bootstrap) to build the Jekyll site and push records to Algolia using `secrets.ALGOLIA_ADMIN_API_KEY`.
 
-    **Explanation of the Workflow:**
+## Step 5: store the Admin API Key in GitHub Secrets
 
-    *   `on: push: branches: [main]`: This action will trigger automatically whenever you push changes to the `main` branch of your repository.
-    *   `jobs: index_algolia:`: Defines a job named `index_algolia` that runs on an `ubuntu-latest` virtual machine.
-    *   `uses: actions/checkout@v2`: Checks out your repository code.
-    *   `uses: ruby/setup-ruby@v1`: Sets up the Ruby environment required for Jekyll and the indexing script.
-    *   `uses: abhimanbhau/algolia-jekyll-bootstrap@v1`: This custom GitHub Action (which I developed) handles the heavy lifting of building your Jekyll site and pushing the relevant content to your Algolia index. You can view its source code on [GitHub](https://github.com/abhimanbhau/algolia-jekyll-bootstrap).
-    *   `with: API_KEY: '${{ secrets.ALGOLIA_ADMIN_API_KEY }}'`: This is where we securely pass your **Admin API Key** to the action. Notice the use of `secrets.ALGOLIA_ADMIN_API_KEY`, which references a GitHub Secret.
+1. Open your repository Settings on GitHub.
+2. Go to Secrets > Actions in the left sidebar and click New repository secret.
+3. Set Name to `ALGOLIA_ADMIN_API_KEY` (matching the workflow file) and paste your Algolia Admin API Key into Value.
+4. Click Add secret.
 
-### Step 5: Securing Your Algolia Admin API Key with GitHub Secrets
+## Step 6: commit and test
 
-To prevent your sensitive Admin API Key from being exposed in your public repository, we store it as a GitHub Secret:
-
-1.  **Navigate to Repository Settings:** In your GitHub repository, go to **Settings**.
-2.  **Access Secrets:** In the left sidebar, click on **Secrets** > **Actions**.
-3.  **Create New Repository Secret:** Click on **New repository secret**.
-4.  **Add Secret:**
-    *   **Name:** `ALGOLIA_ADMIN_API_KEY` (This *must* match the name used in your GitHub Actions workflow).
-    *   **Value:** Paste your **Algolia Admin API Key** here.
-5.  Click **Add secret**.
-
-### Step 6: Commit and Test Your Search
-
-With everything configured, it's time to test the integration:
-
-1.  **Create a New Blog Post:** Add a new Markdown file to your `_posts` directory (e.g., `2023-11-01-my-new-post.md`).
-2.  **Commit and Push:** Commit your changes and push them to your `main` (or `master`) branch.
-3.  **Monitor GitHub Actions:** Go to the **Actions** tab in your GitHub repository. You should see two workflows triggered:
-    *   The default GitHub Pages deployment workflow.
-    *   Your newly created `Algolia Indexing` workflow.
-4.  **Check Workflow Progress:** Click on the `Algolia Indexing` workflow to view its progress. Ensure it completes successfully without any errors.
-5.  **Verify on Your Blog:** Once both workflows have finished, visit your live Jekyll blog. Use the search functionality (typically a search bar or icon provided by your theme). Your new post should now be searchable, and you'll likely see a "Powered by Algolia" attribution.
-6.  **Verify in Algolia Dashboard:** You can also log into your Algolia dashboard and check your index. You should see the number of indexed records increase, reflecting your blog posts.
-
-### Conclusion
-
-By following these steps, you've successfully integrated a powerful and fast search solution into your Jekyll blog hosted on GitHub Pages. This enhancement significantly improves the user experience for your readers, allowing them to navigate your content with ease. The automation provided by GitHub Actions ensures that your search index remains current with minimal effort on your part. Happy blogging and happy searching!
+1. Add a new Markdown post in `_posts` (for example, `2023-11-01-my-new-post.md`), then commit and push to `main` (or `master`).
+2. Open the Actions tab in your repository. Both the GitHub Pages deployment workflow and `Algolia Indexing` should run and finish without errors.
+3. Open your live blog and search for text from the new post. You should see matching results with the "Powered by Algolia" attribution, and the record count in your Algolia dashboard should reflect your posts.

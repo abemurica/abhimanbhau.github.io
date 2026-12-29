@@ -7,127 +7,95 @@ seo:
 tags:
 - minecraft
 - gaming
-- macbook
+- macbook pro
 - m1 pro
-- m1 mac
-- m1 chip
-- mac gaming
-- m1 pro gaming performance
-- increase m1 mac fps
-- increase minecraft fps m1 macbook
-- does m1 mac run minecraft
-title: Boost Your Minecraft FPS on MacBook Pro M1 Chip - The Ultimate Guide
+- fabric
+title: Increasing Minecraft FPS on an M1 Pro MacBook Pro
 toc: true
 ---
 
-## Unleashing Minecraft's Full Potential on Apple Silicon: A Performance Guide
+On a 16-inch M1 Pro MacBook Pro, vanilla Minecraft Java Edition runs around 60 FPS at QHD, and Fabric optimization mods push it past 160 FPS.
 
-Apple's M1 series chips have redefined expectations for laptop performance and efficiency. While primarily known for productivity, many wonder about their gaming capabilities. As an M1 Pro MacBook Pro owner, I've explored optimizing Minecraft's performance to achieve a smooth, high-FPS experience. This guide will walk you through the steps to significantly boost your Minecraft frame rates, from initial setup to advanced modding and shader integration.
+## Vanilla setup and baseline
 
-### Part 1: Vanilla Minecraft Setup and Initial Performance
+I installed the official Mojang launcher and Microsoft OpenJDK (`17.0.5 2022-10-18 LTS`) via Homebrew. If you need Homebrew set up first, see [this guide](https://abhimanbhau.github.io/aws/macos/setup-oh-my-zsh-macos/).
 
-Getting Minecraft up and running on an M1 Mac is straightforward. I used the official Mojang launcher and opted for the Microsoft OpenJDK, which can be easily installed via Homebrew. If you need to set up Homebrew, refer to [this guide](https://abhimanbhau.github.io/aws/macos/setup-oh-my-zsh-macos/).
+### JVM flags
 
-My setup involved OpenJDK version `17.0.5 2022-10-18 LTS`.
-
-#### Optimizing Java Virtual Machine (JVM) Flags
-
-To squeeze out more performance from the Java Virtual Machine, I configured the Minecraft launcher with a set of advanced JVM arguments. These flags fine-tune how Java manages memory and threads, which is crucial for a resource-intensive game like Minecraft.
-
-Navigate to your Minecraft launcher settings, select your desired installation, and add the following JVM arguments:
+In the Minecraft launcher, open your installation settings and add these JVM arguments:
 
 ```bash
 -XX:+UnlockExperimentalVMOptions -XX:+UnlockDiagnosticVMOptions -XX:+AlwaysActAsServerClassMachine -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -XX:+UseNUMA -XX:NmethodSweepActivity=1 -XX:ReservedCodeCacheSize=400M -XX:NonNMethodCodeHeapSize=12M -XX:ProfiledCodeHeapSize=194M -XX:NonProfiledCodeHeapSize=194M -XX:-DontCompileHugeMethods -XX:MaxNodeLimit=240000 -XX:NodeLimitFudgeFactor=8000 -XX:+UseVectorCmov -XX:+PerfDisableSharedMem -XX:+UseFastUnorderedTimeStamps -XX:+UseCriticalJavaThreadPriority -XX:AllocatePrefetchStyle=3 -XX:+UseG1GC -XX:MaxGCPauseMillis=37 -XX:G1HeapRegionSize=32M -XX:G1NewSizePercent=23 -XX:G1ReservePercent=20 -XX:SurvivorRatio=32 -XX:G1MixedGCCountTarget=3 -XX:G1ConcMarkStepDurationMillis=5.0 -XX:G1ConcRSHotCardLimit=16 -XX:G1ConcRefinementServiceIntervalMillis=150 -XX:GCTimeRatio=99 -Xmx14g -Xms14g
 ```
 
-**Key Flag Explanation:**
+Of these, the garbage collector and heap size flags have the largest impact:
 
-*   `-XX:+UseG1GC`: This is arguably the most critical flag, enabling the Garbage-First (G1) garbage collector. G1GC is designed for multi-processor machines with large memory, providing a more responsive and efficient garbage collection experience, which translates to fewer stutter and higher FPS in games.
-*   `-Xmx14g -Xms14g`: These flags set the maximum and initial heap size for Java to 14GB. Adjust this based on your Mac's total RAM (e.g., if you have 16GB, you might allocate 8-10GB; if 32GB, 14-16GB is reasonable). Allocating too much can starve the OS, while too little can lead to frequent garbage collection pauses.
+* `-XX:+UseG1GC` enables the Garbage-First (G1) garbage collector, which handles large heaps on multi-core CPUs with shorter pause times and less stuttering.
+* `-Xmx14g -Xms14g` sets both the initial and maximum Java heap size to 14GB. Size this for your Mac's RAM: 8-10GB on a 16GB machine, or 14-16GB on a 32GB machine. Allocating too much starves macOS; allocating too little causes frequent GC pauses.
 
-#### Vanilla Performance Baseline
+### Vanilla benchmark
 
-With these settings, I connected my MacBook Pro to a QHD (2560x1440) Samsung Odyssey G5 monitor, using it as the main display while keeping the debug console on the MacBook's built-in screen. The only in-game settings I adjusted were enabling fullscreen mode and increasing the render distance to 20 chunks.
+I connected the MacBook Pro to a QHD (2560x1440) Samsung Odyssey G5 as the main monitor and kept the debug console on the built-in display. I turned on fullscreen and raised the render distance to 20 chunks, leaving everything else at default.
 
-I was pleasantly surprised to observe consistent frame rates around **60 FPS**, with occasional dips to 50 FPS. This is a very respectable performance for vanilla Minecraft at QHD resolution on a laptop not primarily designed for gaming.
+Vanilla Minecraft ran around 60 FPS with occasional dips to 50 FPS.
 
-> **Note:** Opening the F3 debug menu typically causes a temporary drop in FPS, which is normal behavior.
+> Note: opening the F3 debug menu drops FPS temporarily.
 
-### Part 2: Supercharging Performance with Fabric and Optimization Mods
+## Fabric and optimization mods
 
-While 60 FPS is good, we can do much better. This is where the Minecraft modding ecosystem comes into play. I prefer **Fabric** over Forge due to its lightweight nature and focus on performance.
+To push frame rates higher, I switched to [Fabric](https://fabricmc.net) instead of Forge because Fabric has lower overhead for client-side performance mods. I download mods from [Modrinth](https://modrinth.com).
 
-**Fabric** is an experimental, modular modding toolchain for Minecraft. It allows for the installation of client-side performance enhancements without altering core game mechanics.
+I installed these mods in my Fabric profile along with any required dependencies listed on Modrinth:
 
-I source my mods from [Modrinth](https://modrinth.com), which offers a clean and user-friendly experience compared to other platforms.
+1. Sodium: open-source rendering engine replacement that raises frame rates, cuts stuttering, and fixes graphical bugs
+2. Lithium: optimizes game physics, mob AI, and block ticking without altering vanilla mechanics
+3. Phosphor: optimizes the lighting engine (replaced by Starlight in newer versions)
+4. Iris Shaders: adds OptiFine-compatible shader support to Sodium
+5. Indium: provides Fabric Rendering API support for Sodium so other Fabric mods render properly
+6. C2ME (Chunk-to-Memory-Efficient): speeds up chunk generation, I/O, and loading
+7. Entity Culling: uses async path-tracing to skip rendering hidden block entities and mobs
+8. Cull Leaves: adds culling to leaf blocks
+9. FerriteCore: lowers memory usage
+10. LazyDFU: defers unnecessary initialization work to speed up startup
+11. More Culling: expands culling across additional block types
+12. Reese's Sodium Options: replaces Sodium's options menu
+13. Sodium Extra: adds extra toggles and settings for Sodium
+14. Starlight: rewrites the light engine for faster lighting updates and fewer errors
+15. BetterF3: colored, concise F3 debug menu
+16. Visuality: optional cosmetic mod that adds extra particles at a small FPS cost
 
-#### Essential Performance Mods for Fabric
+### Modded results
 
-Here's a list of the mods I installed in my Fabric profile within the Minecraft launcher, along with their primary benefits:
+Without changing any individual mod settings, QHD frame rates on the same monitor and world nearly tripled:
 
-1.  **Sodium**: A free and open-source rendering optimization mod that significantly improves frame rates, reduces stuttering, and fixes many graphical issues.
-2.  **Lithium**: A general-purpose optimization mod that enhances various game systems (physics, mob AI, block ticking) without changing vanilla mechanics.
-3.  **Phosphor**: (Often bundled or replaced by Starlight) An optimization mod for Minecraft's lighting engine, improving performance and fixing lighting errors.
-4.  **Iris Shaders**: Enables shader support for Sodium, allowing you to use OptiFine-compatible shaders.
-5.  **Indium**: An addon for Sodium that provides support for the Fabric Rendering API, ensuring compatibility with other Fabric mods.
-6.  **C2ME (Chunk-to-Memory-Efficient)**: Improves the performance of chunk generation, I/O, and loading, especially beneficial for exploration.
-7.  **Entity Culling**: Skips rendering of Block/Entities that are not visible using asynchronous path-tracing, providing a significant performance boost.
-8.  **Cull Leaves**: Adds culling to leaf blocks, offering a substantial performance improvement over vanilla rendering.
-9.  **FerriteCore**: Reduces Minecraft's memory usage through various optimizations.
-10. **LazyDFU**: An optimization mod that defers unnecessary initialization work, speeding up game startup.
-11. **More Culling**: Enhances how multiple types of culling are handled to further improve performance.
-12. **Reese's Sodium Options**: Replaces Sodium's default options screen with an improved user experience.
-13. **Sodium Extra**: Adds extra features and configuration options to Sodium.
-14. **Starlight**: (Replaces Phosphor in newer versions) A complete rewrite of the light engine, drastically improving lighting performance and accuracy.
-15. **BetterF3**: Provides a more colored and concise F3 debug menu.
-16. **Visuality**: (Optional, cosmetic) Adds new particles and visual effects. While it might introduce a slight performance penalty, the enhanced visual experience often outweighs it.
+| Scenario         | Vanilla FPS (QHD) | Modded FPS (QHD) | Performance Increase |
+| :--------------- | :---------------- | :--------------- | :------------------- |
+| General Gameplay | ~55-60            | ~160             | ~200%                |
 
-> **Note:** Ensure you install all necessary dependencies for these mods, as indicated on their Modrinth pages.
+On the built-in display at a scaled 1920x1200 resolution, frame rates were higher:
 
-#### Mind-Blowing Performance Results
-
-After installing and configuring these mods (without tweaking individual mod settings), the performance uplift was phenomenal. Using the same QHD monitor setup as before, the frame rates soared:
-
-| Scenario          | Vanilla FPS (QHD) | Modded FPS (QHD) | Performance Increase |
-| :---------------- | :---------------- | :--------------- | :------------------- |
-| General Gameplay  | ~55-60            | ~160             | ~200%                |
-
-This represents an almost **200% increase** in performance! The game felt incredibly fluid and responsive.
-
-I also tested on the MacBook's built-in screen at its scaled resolution of 1920x1200. As expected, the lower resolution yielded even higher frame rates:
-
-| Scenario          | Modded FPS (Built-in Screen) |
-| :---------------- | :--------------------------- |
-| General Gameplay  | ~200                         |
+| Scenario             | Modded FPS (Built-in Screen) |
+| :------------------- | :--------------------------- |
+| General Gameplay     | ~200                         |
 | Mob Farm Exploration | 300+                         |
-| Underground Mining | 470+                         |
+| Underground Mining   | 470+                         |
 
-These are exceptional results for a portable development machine. The M1 Pro's power efficiency meant that these high frame rates remained stable even when the laptop was unplugged, a testament to Apple Silicon's capabilities. For a casual Minecraft player, this level of performance is more than sufficient.
+Unplugging the MacBook Pro did not reduce frame rates; the M1 Pro held the same numbers on battery.
 
-### Part 3: Exploring Shaders with Iris and Sodium
+## Shaders with Iris and Sodium
 
-One of the most visually transformative aspects of Minecraft modding is the use of shaders. With Iris Shaders and Sodium, you can integrate stunning visual effects into your game.
+Some shader packs logged unimplemented shader method errors in the debug console and fell back to software rendering, which tanked FPS. Complementary Shaders worked cleanly without that fallback. At its highest settings on QHD:
 
-Initially, I encountered some issues with various shaders, as the debug console would often fill with errors about unimplemented shader methods, causing rendering to fall back to software mode and severely impacting performance.
+| Scenario         | Modded + Shaders FPS (QHD) |
+| :--------------- | :------------------------- |
+| General Gameplay | ~60-80                     |
 
-After some experimentation, I found **Complementary Shaders** to strike an excellent balance between visual quality and performance. I tested these shaders at their highest settings with a QHD resolution, and the results were still impressive:
+## FAQ
 
-| Scenario          | Modded + Shaders FPS (QHD) |
-| :---------------- | :------------------------- |
-| General Gameplay  | ~60-80                     |
+### Can you play Minecraft on an M1 Mac?
 
-While shaders naturally reduce FPS compared to a non-shader setup, achieving 60-80 FPS with high-quality shaders at QHD resolution on an M1 Pro MacBook Pro is a fantastic experience.
+Yes. Vanilla runs at ~60 FPS at QHD on an M1 Pro, Fabric optimization mods bring it to ~160 FPS at QHD (and 200+ on the built-in screen), and Complementary Shaders run at 60-80 FPS at QHD.
 
-### Frequently Asked Questions
+### Is Minecraft optimized for M1 ARM MacBooks?
 
-#### Can you play Minecraft on an M1 Mac?
-
-**Absolutely!** As demonstrated, not only can you play vanilla Minecraft with a decent experience, but by leveraging Fabric and a suite of optimization mods, you can achieve exceptionally high frame rates. Even with demanding shaders, the M1 Pro delivers a very playable and visually rich experience.
-
-#### Is Minecraft optimized for M1 ARM MacBooks?
-
-Minecraft Java Edition, being written in Java, benefits from Java's cross-platform nature. OpenJDK has long been available for ARM, allowing Minecraft to run on M1 Macs since their launch. However, Minecraft also contains native code, particularly for graphics rendering. Initially, this led to some performance penalties. Over the past few months, significant improvements have been made in the underlying native code and Java runtime optimizations for Apple Silicon, leading to the excellent performance we see today.
-
-### Conclusion
-
-The Apple M1 Pro MacBook Pro is a surprisingly capable machine for playing Minecraft. By carefully configuring JVM arguments, utilizing the Fabric mod loader, and installing a selection of performance-enhancing mods, you can transform your Minecraft experience from good to outstanding. Adding shaders further elevates the visual fidelity, making your blocky adventures even more immersive. Happy crafting!
+Minecraft Java Edition is written in Java and has run on ARM builds of OpenJDK since the M1 launched. Early performance penalties came from native graphics rendering code, and updates to those native libraries and the ARM Java runtime have resolved most of that overhead.

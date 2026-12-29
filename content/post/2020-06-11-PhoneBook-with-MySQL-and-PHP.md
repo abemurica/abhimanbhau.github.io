@@ -14,100 +14,115 @@ tags:
 - Contacts App
 - PHP MySQL
 - Web Development
-title: PhoneBook Application using MySQL and PHP
+title: PhoneBook application using MySQL and PHP
 toc: true
 ---
 
 ## Overview
 
-This is a simple phone book web application which supports:
+This phone book web application supports creating, updating, and deleting contacts through a responsive UI.
 
--   **New contact creation**
--   **Existing contact deletion**
--   **Updating any existing contact**
--   **Responsive User Interface**
+## Technologies used
 
-## Technologies Used
-
--   Front-End: **HTML**, **Bootstrap 4**, **jQuery**
--   Backend: **MySQL**, **PHP**, **Apache Server**
+- Front-end: HTML, Bootstrap 4, jQuery
+- Back-end: MySQL, PHP, Apache Server
 
 ## Source code
-Complete source code for this project is available at
-[GitHub](https://github.com/abhimanbhau/CS6360-DB-PhoneBookApplication)
 
-## User Interface Walkthrough
+The complete source code is on [GitHub](https://github.com/abhimanbhau/CS6360-DB-PhoneBookApplication).
 
-### Landing Page
+## User interface walkthrough
+
+### Landing page
 
 ![Landing Page](/images/phonebook/landingpage.png)
-This is the landing page of my application which displays all existing contacts on the left with the Details pane on the right. The **Update and Delete buttons** are initially disabled.
 
-### Contact Details
+The landing page lists all existing contacts on the left with the details pane on the right. The Update and Delete buttons start disabled.
+
+### Contact details
 
 ![Contact Details](/images/phonebook/contactdetails.png)
-Upon clicking on a particular contact, the update and delete functionality gets activated. We can also see the corresponding contact details for the clicked contact.
 
-### Update Contact
+Clicking a contact loads its details on the right and enables the Update and Delete buttons.
+
+### Update contact
 
 ![Update Contact Form](/images/phonebook/update.png)
-Clicking on the update button opens up a window where user can enter changed details. The changes are captured once user clicks on **Save Changes button**. We can add or delete phone, address or dates as required.
 
-### Contact Creation
+Clicking Update opens a form to edit the contact. Clicking Save Changes stores the updates. You can add or remove phone numbers, addresses, and dates as needed.
+
+### Contact creation
 
 ![Create New Contact Form](/images/phonebook/createnew.png)
-Similarly, to create a new contact, user has to click on create contact button and choose **Save Changes button** to capture the new information.
 
-### Progress Bar
+To add a contact, click the create contact button, fill in the form, and click Save Changes.
+
+### Progress bar
 
 ![Progress Bar](/images/phonebook/progressbar.png)
-The **yellow progress bar** gives the user an idea of the size of contacts retrieved for each query.
 
-### Search Bar
+The yellow progress bar indicates the number of contacts retrieved for each query.
+
+### Search bar
 
 ![Search by Zip Code](/images/phonebook/search.png)
-The **search window** allows user to search with various combinations. Here we are searching by **Zip code**. Hence all contact in that zip code are shown.
+
+The search window supports multiple field combinations. Searching by zip code returns all contacts in that zip code.
+
 ![Search by Zip and Area Code](/images/phonebook/search2.png)
-We now search for a combination of **zip and area code**. This returns the specific contact match both criteria.
+
+Searching by zip code and area code together returns the contact matching both criteria.
+
 ![Search by Last Name](/images/phonebook/search3.png)
-We can also search by **last name** if we need the results to be more specific.
+
+You can search by last name to narrow results further.
+
 ![Search by Address](/images/phonebook/search4.png)
-While searching for **address**, user has to input it with hyphens. This is to help us differentiate each entry as my logic is building sql queries dynamically.
+
+When searching by address, separate terms with hyphens so the dynamic SQL query builder can distinguish each part.
+
 ![Search by First Name](/images/phonebook/search5.png)
-If there are more than one entry matching a **first name**, all of them are displayed.
+
+If multiple entries match a first name, all of them are displayed.
+
 ![Search by Date of Birth](/images/phonebook/search6.png)
-We can also search by **date of birth**, entered in the specified format.
+
+You can search by date of birth using the specified format.
+
 ![Search by City and State](/images/phonebook/search7.png)
-We can search by **city and state** as shown above.
+
+You can also search by city and state.
 
 ## How to run the project
 
-### Install **MAMP/WAMP/LAMP** stack
-Download the free version of **MAMP** (macOS): [https://www.mamp.info/en/downloads/](https://www.mamp.info/en/downloads/), **LAMP** (Linux): [https://bitnami.com/stack/lamp/installer](https://bitnami.com/stack/lamp/installer) or **WAMP** (Windows): [https://www.wampserver.com/en/download-wampserver-64bits/](https://www.wampserver.com/en/download-wampserver-64bits/). 
+### Install a MAMP, WAMP, or LAMP stack
 
-### Setup **MySQL** database
-- Create database inside **MySQL** named 'dbproject'.
-- Execute the '**Create.SQL**' file on the previously created database.
-- Import the **CSV** file (**contact.csv**) using **MySQL workbench**.
+Download the free version of [MAMP](https://www.mamp.info/en/downloads/) (macOS), [LAMP](https://bitnami.com/stack/lamp/installer) (Linux), or [WAMP](https://www.wampserver.com/en/download-wampserver-64bits/) (Windows).
 
-### **PHP** Back-end setup
-- Copy all the **PHP** files and **index.html** file from the root of the project into the **htdocs** folder of **Apache** installation. [Learn more](https://home.ubalt.edu/abento/linux/apache/apache-windows.shtml)
+### Set up the MySQL database
+
+- Create a MySQL database named `dbproject`.
+- Run `Create.SQL` against that database.
+- Import `contact.csv` using MySQL Workbench.
+
+### PHP back-end setup
+
+- Copy all PHP files and `index.html` from the project root into Apache's `htdocs` directory ([Apache setup reference](https://home.ubalt.edu/abento/linux/apache/apache-windows.shtml)).
 
 ### Front-end
-- Once the above steps are completed, the website should be available at '**localhost:80**' or '**127.0.0.1:80**'. 
-> Please check the port of **Apache** during the installation
+
+- Once those steps are done, open `localhost:80` or `127.0.0.1:80` in a browser.
+
+> Check the port configured for Apache during installation.
 
 ## Technical details
-This web application is written in **PHP** as back-end programming language and **MySQL** as the database. **Bootstrap 4** is used to implement responsive UI. **jQuery** is used to handle the dynamic web page changes.
 
-Backend is implemented as **REST APIs**. Each **PHP** file listens for requests on an endpoint and either serves the appropriate data or processes requested operation. 
+The back-end is written in PHP with MySQL as the database. Bootstrap 4 handles the responsive layout, and jQuery handles dynamic DOM updates.
 
-1.  `contact_details.php` API - Returns the Name, Address and Dates data for a contact in JSON format identified by Contact_ID.
-2.  Data creation APIs - These are set of APIs which creates the object and inserts into respective tables. 
-    > `create_address.php` | `create_date.php` | `create_contact.php`
-3.  Data update APIs - These APIs facilitate data modification.
-    > `update_address.php` | `update_date.php` | `update_contact.php`
-4.  Data delete APIs - These APIs delete the data associated with contacts in a constraint-aware manner.
-    > `delete_contact.php`
-5.  `index.html` - This is the main HTML page of the web application.
+The back-end exposes REST-style endpoints, where each PHP file serves data or runs a write operation:
 
+1. `contact_details.php`: returns a contact's name, address, and dates as JSON for a given `Contact_ID`.
+2. Creation endpoints (`create_address.php`, `create_date.php`, `create_contact.php`): create records and insert them into their respective tables.
+3. Update endpoints (`update_address.php`, `update_date.php`, `update_contact.php`): modify existing records.
+4. Delete endpoint (`delete_contact.php`): deletes contact data while respecting database constraints.
+5. `index.html`: main HTML entry point for the application.

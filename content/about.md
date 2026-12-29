@@ -1,72 +1,54 @@
 +++
-title = "About Me"
-description = "Senior Site Reliability & Platform Engineer"
+title = "About"
+description = "Senior Site Reliability and Platform Engineer working on distributed systems, release safety, and observability."
 date = "2025-11-01"
 author = "Abhiman Kolte"
 +++
 
-## About Me
+I am a Senior Site Reliability and Platform Engineer with over eight years of experience building cloud infrastructure, release tooling, and observability systems. Most of my work focuses on Kubernetes, AWS, Go, Python, and keeping large distributed platforms reliable under heavy deployment volume.
 
-I am a highly accomplished and results-driven Senior Site Reliability & Platform Engineer with over 8 years of experience architecting scalable cloud-native systems and leading high-performing engineering teams. My expertise spans Kubernetes, AWS infrastructure automation, and GenAI/ML platform reliability. I have a proven track record of maintaining 99.99% service availability, significantly reducing Change Failure Rate (CFR) by 60%, and accelerating deployment velocity for over 100 engineering teams. I possess deep expertise in observability, incident response, Infrastructure as Code (IaC), and applying robust software engineering principles to achieve operational excellence.
-
-## Professional Experience
+## Experience
 
 ### LinkedIn
-**Senior Site Reliability & Platform Engineer** | June 2022 - Present | Sunnyvale, CA
+Senior Site Reliability and Platform Engineer, June 2022 to present (Sunnyvale, CA)
 
-*   **Architected and owned the Automated Stability Guard** from concept to production MVP in 4 weeks, implementing SLI and SLO framework and error budget management that maintained **99.99% service availability** while reducing Change Failure Rate by **60%**, from 50 to under 20 SEVs per 10k deployments.
-*   **Designed and delivered a GenAI-powered Go/gRPC incident detection platform**, building microservices and APIs that drove a **40% MTTD reduction** for production threats via automated, real-time observability dashboards.
-*   **Led end-to-end software delivery of a unified test platform** using Playwright and GitOps automation, creating a self-service Internal Developer Platform (IDP) that **improved release velocity for more than 100 teams** by providing standardized golden path templates for CI/CD and accelerating feature development.
-*   **Defined the 18-month technical roadmap** for platform reliability, securing senior leadership buy-in to invest in initiatives that improved infrastructure scalability and observability company-wide.
-*   **Architected and shipped RESTful APIs and microservices** for key platform features, collaborating with product teams to deliver new functionality for 50M+ daily users.
+- Built the Automated Stability Guard from scratch to production MVP in four weeks, adding SLI/SLO tracking and error budget gates. Kept service availability at 99.99% and cut Change Failure Rate by 60% (from 50 to under 20 SEVs per 10,000 deployments).
+- Built a Go and gRPC incident detection platform backed by GenAI workflows and real-time dashboards, cutting mean time to detect (MTTD) by 40%.
+- Built a self-service test platform on Playwright and GitOps with standard CI/CD templates, speeding up releases across more than 100 engineering teams.
+- Set the 18-month platform reliability roadmap across observability and infrastructure scaling.
+- Built REST APIs and microservices supporting platform features used by 50M+ daily users.
 
-### Amazon Lab126 Inc.
-**System Development Engineer** | Nov 2020 - June 2022 | Sunnyvale, CA
+### Amazon Lab126
+System Development Engineer, Nov 2020 to June 2022 (Sunnyvale, CA)
 
-*   **Owned the architectural migration** of a monolithic Java system to a microservices platform, ensuring a **99.99% availability SLO** was maintained post-launch through a comprehensive observability framework and automated monitoring.
-*   **Engineered an internal developer platform** by developing and maintaining core Java and Python microservices, which **reduced new pipeline onboarding from 8 weeks to 4 weeks** through self-service infrastructure automation and standardized deployment patterns.
-*   **Implemented SLI and SLO frameworks** with automated alerting and incident response procedures, establishing platform reliability standards that became the blueprint for all new distributed infrastructure operations.
+- Led the migration of a monolithic Java service to microservices while holding a 99.99% availability SLO with automated monitoring.
+- Built Java and Python microservices for an internal developer platform that cut new pipeline onboarding from eight weeks to four.
+- Rolled out SLI/SLO definitions, automated alerting, and incident response runbooks across distributed infrastructure teams.
 
 ### Amazon Web Services
-**Platform and Reliability Engineer** | Jan 2020 - Nov 2020 | Dallas, TX
+Platform and Reliability Engineer, Jan 2020 to Nov 2020 (Dallas, TX)
 
-*   **Accelerated platform adoption** for thousands of internal AWS developers by architecting high-level Python SDK abstractions, **reducing infrastructure complexity and development cycle time**.
-*   **Designed and shipped new API features and automation tools** as part of the internal developer experience team, supporting both reliability and product velocity goals.
-*   **Enhanced service availability** across AWS infrastructure by engineering proactive client-side IAM validation for the internal S3 client, **eliminating an entire class of permission-related runtime errors**.
+- Built higher-level Python SDK abstractions for internal AWS developers to cut boilerplate and shorten development cycles.
+- Shipped API features and automation tooling for internal developer experience workflows.
+- Added client-side IAM validation to the internal S3 client to catch permission errors before runtime.
 
-## Technical Skills
+## Technical skills
 
-### Software Engineering
-*   Software Architecture, Distributed Systems Design, API Development & Versioning, Microservices, End-to-End Feature Delivery
-*   Unit & Integration Testing, Test-Driven Development (TDD), Test Automation Frameworks (JUnit, pytest)
-*   Agile Development, Software Performance Tuning, Code Review Best Practices
-
-### Site Reliability Engineering
-*   SLI/SLO Management, Error Budget Management, Incident Response, Capacity Planning
-*   Service Mesh (Istio), Platform Engineering, Production Readiness
-
-### Cloud and Infrastructure
-*   AWS (8+ years), Kubernetes, Docker, Terraform, CDK, Serverless, Multi-Region Design
-
-### Observability and Monitoring
-*   Prometheus, Grafana, OpenTelemetry (OTel), Distributed Tracing, Performance Monitoring
-
-### DevOps and Automation
-*   Jenkins, GitLab CI, ArgoCD, Helm, GitOps, CI/CD Pipelines, Infrastructure Automation
-
-### Programming Languages
-*   Python (8+ years), Go, Java, JavaScript, Bash/zsh Scripting
-
-### Databases and Emerging Tech
-*   MySQL, DynamoDB, PostgreSQL, GenAI Guardrails, Vector Databases
+- Software engineering: distributed systems, API design, microservices, JUnit, pytest, performance tuning
+- Reliability engineering: SLI/SLO management, error budgets, incident response, capacity planning, Istio
+- Cloud and infrastructure: AWS, Kubernetes, Docker, Terraform, CDK, serverless, multi-region setups
+- Observability: Prometheus, Grafana, OpenTelemetry, distributed tracing
+- CI/CD and automation: Jenkins, GitLab CI, ArgoCD, Helm, GitOps
+- Languages: Python, Go, Java, JavaScript, Bash/zsh
+- Data and AI infrastructure: MySQL, DynamoDB, PostgreSQL, GenAI guardrails, vector databases
 
 ## Education
 
-*   **Santa Clara University:** M.S. Computer Science, 2019
-*   **Pune University:** B.S. Computer Science, 2016
+- M.S. in Computer Science, Santa Clara University (2019)
+- B.S. in Computer Science, Pune University (2016)
 
-## Connect
+## Links
 
-*   **GitHub:** [github.com/abhimanbhau](https://github.com/abhimanbhau)
-*   **LinkedIn:** [linkedin.com/in/abhimank](https://linkedin.com/in/abhimank)
-*   **LeetCode:** [leetcode.com/abhimanbhau](https://leetcode.com/abhimanbhau/)
+- GitHub: [github.com/abhimanbhau](https://github.com/abhimanbhau)
+- LinkedIn: [linkedin.com/in/abhimank](https://linkedin.com/in/abhimank)
+- LeetCode: [leetcode.com/abhimanbhau](https://leetcode.com/abhimanbhau/)

@@ -1,80 +1,57 @@
---- 
+---
 categories:
 - mac
 date: '2022-12-19T22:00:00Z'
 seo:
   date_modified: 2022-12-19 22:00:00 -0600
 tags:
-- macbook
-- m1 pro
-- m1 mac
-- m1 chip
 - macos
-- m1
+- m1 pro
 - macbook pro
-- m1 arm mac
-- m1 mac power usage
-- InfluxDB
-- powermetrics mac
-title: Monitoring Power Usage and Efficiency of M1 Mac CPU/GPU
+- influxdb
+- powermetrics
+title: Monitoring M1 Mac CPU and GPU power usage
 toc: true
 ---
 
-## Unlocking Power Metrics on Your M1 Mac
+My 2021 16-inch MacBook Pro with the M1 Pro lasts 10-12 hours on battery under my daily development workload, compared to my older Intel MacBook Pro, and keeps the same performance whether plugged in or unplugged. I wanted to measure how much power the CPU, GPU, and SoC package draw under different workloads, so I wired macOS's built-in `powermetrics` utility into InfluxDB with a small Python script.
 
-The Apple M1 chip has revolutionized the personal computing landscape with its incredible performance and power efficiency. As a proud owner of a 2021 MacBook Pro 16-inch with the M1 Pro, I can attest to its capabilities. My daily development workflow has never been smoother, and the battery life is simply phenomenal, easily lasting 10-12 hours on a single charge, a significant improvement over my previous Intel-based MacBook Pro.
+## Prerequisites and stack
 
-One of the most impressive aspects of the M1 architecture is its sustained performance, whether plugged in or on battery. This inspired me to delve deeper and quantify the power consumption of the M1 Pro's CPU, GPU, and DRAM. In this guide, I'll walk you through the process of setting up a monitoring system to visualize these metrics in real-time using a combination of built-in macOS tools and open-source software.
+You need an Apple Silicon Mac, Python 3 (included with macOS), and Homebrew ([brew.sh](https://brew.sh/)).
 
-### Prerequisites
+The setup uses these components:
 
-Before we begin, ensure you have the following:
+1. `powermetrics`: built-in macOS CLI tool that samples CPU, GPU, and package power draw
+2. InfluxDB: open-source time-series database for storing samples
+3. Python 3 script: reads `powermetrics` output and writes points to InfluxDB
+4. InfluxDB UI: displays live gauges for each metric
 
-*   **An M1-based Mac:** This guide is specifically tailored for Apple Silicon Macs.
-*   **Homebrew:** A package manager for macOS. If you don't have it installed, you can follow the instructions at [brew.sh](https://brew.sh/).
-*   **Python 3:** macOS comes with Python 3 pre-installed.
-*   **Basic command-line knowledge:** Familiarity with the terminal is recommended.
+## Step 1: install and configure InfluxDB
 
-### The Monitoring Stack
-
-Our monitoring setup will consist of the following components:
-
-1.  ***`powermetrics`***: A powerful command-line utility built into macOS that provides detailed power-related metrics.
-2.  **InfluxDB**: A high-performance, open-source time-series database to store our power metrics.
-3.  **Python 3**: To write a script that reads data from `powermetrics` and writes it to InfluxDB.
-4.  **InfluxDB UI**: To visualize the collected data in a dashboard.
-
-### Step 1: Installing and Configuring InfluxDB
-
-First, we need to install InfluxDB using Homebrew:
+Install InfluxDB with Homebrew and start it as a background service:
 
 ```bash
 brew install influxdb
 ```
 
-Once the installation is complete, start the InfluxDB service:
-
 ```bash
 brew services start influxdb
 ```
 
-You should see a confirmation message that the service has started successfully. By default, InfluxDB runs on port `8086`. You can verify that it's running by navigating to `http://localhost:8086` in your web browser.
+InfluxDB listens on port `8086` by default. Open `http://localhost:8086` in your browser and complete the initial setup to create a user, password, organization, and bucket. I named my bucket `mac-metrics-tsd`.
 
-You'll be greeted with the InfluxDB setup page. Follow the on-screen instructions to create a user, password, organization, and a bucket to store your data. For this guide, I'll name my bucket `mac-metrics-tsd`.
+Open the API Tokens tab in the InfluxDB UI and generate a token with write access to your bucket.
 
-Finally, you'll need to generate an API token to allow our Python script to write data to the database. Navigate to the "API Tokens" tab in the InfluxDB UI and generate a new token with write access to your bucket.
+## Step 2: write the Python scraper
 
-### Step 2: The Python Scraper
-
-Next, we'll write a Python script to collect the power metrics. This script will use the `influxdb-client` library to communicate with our InfluxDB instance.
-
-First, install the library using `pip`:
+Install the InfluxDB Python client:
 
 ```bash
 pip3 install influxdb-client
 ```
 
-Now, create a new file named `python-metrics-daemon.py` and add the following code:
+Create `python-metrics-daemon.py` with the following code, replacing `YOUR_API_TOKEN` and `YOUR_ORG_ID` with your values:
 
 ```python
 from datetime import datetime
@@ -114,33 +91,21 @@ while True:
         sys.stdout.flush()
 ```
 
-**Remember to replace `YOUR_API_TOKEN` and `YOUR_ORG_ID` with your actual InfluxDB credentials.**
+The script connects to InfluxDB, spawns `powermetrics` at a 300ms sampling interval, parses each line containing ` Power: ` (such as CPU, GPU, and Package power in milliwatts), and writes the integer value as a point to your bucket.
 
-This script does the following:
-
-1.  **Connects to InfluxDB:** It initializes the InfluxDB client with your credentials.
-2.  **Runs `powermetrics`:** It starts the `powermetrics` command as a subprocess and captures its output.
-3.  **Parses the output:** It reads the output line by line, and for lines containing " Power: ", it extracts the metric name (e.g., "CPU Power", "GPU Power") and its value.
-4.  **Writes to InfluxDB:** It creates a data point and writes it to your InfluxDB bucket.
-
-Now, run the script with `sudo` to grant it the necessary permissions to access `powermetrics`:
+Run it with `sudo` since `powermetrics` requires root privileges:
 
 ```bash
 sudo python3 python-metrics-daemon.py
 ```
 
-You should see output in your terminal indicating that data is being written to InfluxDB.
+The terminal will print each metric as it is written to InfluxDB.
 
-### Step 3: Visualizing the Data in InfluxDB
+## Step 3: build the InfluxDB dashboard
 
-With data flowing into our database, it's time to create a dashboard to visualize it.
+Open `http://localhost:8086`, go to Boards (Dashboards), and create a new dashboard. Add three Gauge cells for CPU, GPU, and Package power using these Flux queries. Each query pulls from `mac-metrics-tsd`, filters by measurement name, divides by `1000.00` to convert milliwatts to watts, and aggregates over the dashboard window.
 
-1.  **Open the InfluxDB UI:** Navigate to `http://localhost:8086`.
-2.  **Go to the "Boards" (Dashboards) section:** Create a new dashboard.
-3.  **Add a new cell:** We'll create three cells, one for each metric: CPU, GPU, and Package Power.
-4.  **Configure the cells:** For each cell, use the "Gauge" visualization. Then, use the following Flux queries to fetch the data.
-
-**CPU Power (in Watts):**
+CPU power (watts):
 
 ```flux
 from(bucket: "mac-metrics-tsd")
@@ -151,7 +116,7 @@ from(bucket: "mac-metrics-tsd")
   |> yield(name: "last")
 ```
 
-**GPU Power (in Watts):**
+GPU power (watts):
 
 ```flux
 from(bucket: "mac-metrics-tsd")
@@ -162,7 +127,7 @@ from(bucket: "mac-metrics-tsd")
   |> yield(name: "last")
 ```
 
-**Package Power (in Watts):**
+Package power (watts):
 
 ```flux
 from(bucket: "mac-metrics-tsd")
@@ -173,18 +138,11 @@ from(bucket: "mac-metrics-tsd")
   |> yield(name: "last")
 ```
 
-These queries do the following:
+Save the dashboard to view live power draw for the CPU, GPU, and full SoC package.
 
-*   **Fetch data from your bucket:** `from(bucket: "mac-metrics-tsd")`
-*   **Filter by time range and measurement:** `range(...)` and `filter(...)`
-*   **Convert from mW to W:** `map(...)`
-*   **Aggregate the data:** `aggregateWindow(...)`
+## Measured power draw
 
-Save your dashboard. You should now see three gauges displaying the real-time power consumption of your M1 Mac's CPU, GPU, and the entire SoC package.
-
-### Results and Observations
-
-I let the monitoring system run while performing various tasks, and here are some interesting observations:
+Here are the readings from the M1 Pro under different workloads:
 
 | Workload          | CPU Power (W) | GPU Power (W) | Package Power (W) |
 | ----------------- | ------------- | ------------- | ----------------- |
@@ -192,10 +150,4 @@ I let the monitoring system run while performing various tasks, and here are som
 | Code Compilation  | ~10-15        | ~0.5          | ~15-20            |
 | Video Transcoding | ~5-8          | ~10-12        | ~20-25            |
 
-These results clearly demonstrate the M1 Pro's remarkable power efficiency. Even under heavy load, the power consumption is significantly lower than comparable Intel-based systems, all while maintaining a silent and cool operation.
-
-### Conclusion
-
-By leveraging the power of `powermetrics`, InfluxDB, and Python, we've created a robust system for monitoring the power consumption of the M1 Mac. This setup provides valuable insights into the performance and efficiency of Apple's custom silicon and can be extended to monitor other metrics as well.
-
-I encourage you to experiment with this setup and explore the vast amount of data that `powermetrics` provides. Happy monitoring!
+Even during compilation and video transcoding, total package draw stayed at or below 25W while the laptop remained cool and quiet.
