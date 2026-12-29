@@ -34,7 +34,7 @@
       ".cc-banner .cc-actions{display:flex;gap:8px;}" +
       ".cc-banner button{font:inherit;font-size:13px;padding:8px 14px;border-radius:6px;" +
       "border:1px solid rgba(255,255,255,.25);background:transparent;color:#eee;cursor:pointer;}" +
-      ".cc-banner button.cc-accept{background:#3ddc84;color:#06170f;border-color:#3ddc84;font-weight:600;}";
+      ".cc-banner button.cc-accept{background:#2563eb;color:#ffffff;border-color:#2563eb;font-weight:600;}";
     document.head.appendChild(style);
 
     var el = document.createElement("div");

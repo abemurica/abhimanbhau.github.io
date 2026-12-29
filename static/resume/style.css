@@ -5,17 +5,18 @@
    ============================================================ */
 
 :root {
-  --bg: #06090a;
-  --bg-raised: #0d1315;
-  --bg-card: #0f1719;
-  --line: rgba(120, 200, 170, 0.16);
-  --line-strong: rgba(120, 200, 170, 0.32);
-  --fg: #dbe6e2;
-  --fg-dim: #8ea69e;
-  --fg-faint: #5c716c;
-  --accent: #46e08a;
-  --accent-dim: #2e9e63;
-  --accent-glow: rgba(70, 224, 138, 0.35);
+  --bg: #0b0d12;
+  --bg-raised: #11151e;
+  --bg-card: #12161f;
+  --line: rgba(148, 163, 184, 0.15);
+  --line-strong: rgba(148, 163, 184, 0.3);
+  --fg: #e8edf5;
+  --fg-dim: #94a3b8;
+  --fg-faint: #64748b;
+  --accent: #60a5fa;
+  --accent-dim: #2563eb;
+  --accent-glow: rgba(96, 165, 250, 0.32);
+  --status-ok: #22c55e;
   --amber: #f5b95c;
   --red: #ef6a6a;
   --mono: "JetBrains Mono", ui-monospace, "Fira Code", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
@@ -56,29 +57,16 @@ a:hover { text-decoration: underline; }
   padding: 0 24px;
 }
 
-/* -------- scanline / vignette overlay -------- */
+/* -------- subtle ambient vignette (CRT scanlines disabled) -------- */
 .crt-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  mix-blend-mode: overlay;
-  opacity: 0.5;
+  display: none;
 }
 .vignette {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 998;
-  background: radial-gradient(ellipse at 50% 0%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
 }
 
 /* -------- top nav -------- */
@@ -90,8 +78,8 @@ a:hover { text-decoration: underline; }
   justify-content: space-between;
   align-items: center;
   padding: 14px 24px;
-  background: rgba(6, 9, 10, 0.72);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 13, 18, 0.78);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
@@ -414,8 +402,8 @@ section { position: relative; padding: 90px 0; }
   margin-top: 6px;
 }
 .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fg-faint); }
-.job.is-active .status-pill { color: var(--accent); border-color: var(--accent-dim); }
-.job.is-active .status-pill .dot { background: var(--accent); animation: pulse 1.8s ease-in-out infinite; }
+.job.is-active .status-pill { color: var(--status-ok); border-color: rgba(34, 197, 94, 0.4); }
+.job.is-active .status-pill .dot { background: var(--status-ok); animation: pulse 1.8s ease-in-out infinite; }
 
 .deploy-cmd {
   margin: 0 20px 18px;
@@ -462,7 +450,7 @@ section { position: relative; padding: 90px 0; }
   color: var(--fg-faint);
   transition: all 0.35s ease;
 }
-.stage-chip.lit { color: var(--accent); border-color: var(--accent-dim); background: rgba(70, 224, 138, 0.08); }
+.stage-chip.lit { color: var(--accent); border-color: var(--accent-dim); background: rgba(96, 165, 250, 0.1); }
 
 .projects-wrap {
   display: grid;
