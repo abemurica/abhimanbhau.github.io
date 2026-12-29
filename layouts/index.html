@@ -1,498 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<title>Abhiman Kolte — Resume</title>
-<meta name="description" content="Staff Software Engineer — Infrastructure, Reliability &amp; Production Engineering. Interactive resume.">
-<meta name="author" content="Abhiman Kolte">
-<meta name="keywords" content="Staff Software Engineer, Site Reliability Engineer, SRE, Infrastructure Engineer, Production Engineering, Platform Engineering, Reliability Engineering, DevOps, Distributed Systems, Go, gRPC, Kubernetes, SLI, SLO">
-<link rel="canonical" href="https://abhimankolte.com/">
-
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Abhiman Kolte — Resume">
-<meta property="og:description" content="Staff Software Engineer — Infrastructure, Reliability &amp; Production Engineering">
-<meta property="og:url" content="https://abhimankolte.com/">
-<meta name="twitter:card" content="summary">
-
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Michroma&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"></noscript>
-
-<link rel="stylesheet" href="/resume/style.css?v=20261228-4">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Abhiman Kolte",
-  "jobTitle": "Staff Software Engineer — Infrastructure, Reliability & Production Engineering",
-  "url": "https://abhimankolte.com/",
-  "email": "mailto:abhiman@abhimankolte.com",
-  "sameAs": ["https://linkedin.com/in/abhimank", "https://github.com/abemurica", "https://leetcode.com/abhimanbhau/"]
-}
-</script>
+{{- partial "blog-head.html" . -}}
 </head>
 <body>
+{{- partial "blog-header.html" . -}}
 
-<noscript>
-  <div style="max-width:700px;margin:40px auto;padding:0 20px;font-family:sans-serif;color:#ddd;background:#06090a;">
+<main class="site-main">
+  <section class="home-hero reveal">
+    <div class="home-kicker">Staff Software Engineer &middot; SF Bay Area, CA</div>
     <h1>Abhiman Kolte</h1>
-    <p>Staff Software Engineer — Infrastructure, Reliability &amp; Production Engineering</p>
-    <p>Staff Software Engineer with 8+ years of software engineering experience, including 6+ years building reliability and developer infrastructure at LinkedIn and Amazon. Created LinkedIn's change safety platform from scratch — a Go and gRPC system now gating nine change agent systems, including the central deployment pipeline — cutting change failure rate by over 60%. Also owns SLI/SLO practice and capacity planning for the org.</p>
-    <p><a href="/files/Abhiman_Kolte_Resume.pdf" style="color:#46e08a;">Download résumé (PDF)</a></p>
-  </div>
-</noscript>
-
-<div class="crt-overlay" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-
-<header class="topnav">
-  <span class="brand">abhiman<span style="color:var(--fg-faint)">@</span><strong>career</strong><span style="color:var(--fg-faint)">:~$</span></span>
-  <nav class="links">
-    <a href="/files/Abhiman_Kolte_Resume.pdf">download pdf</a>
-    <a href="/post/">blog</a>
-    <a href="/about/">about</a>
-  </nav>
-</header>
-
-<!-- ===================== HERO: scroll-scrubbed boot -> metrics ===================== -->
-<section class="hero-scrub" id="heroScrub">
-  <div class="hero-sticky">
-
-    <div class="hero-identity">
-      <h1>Abhiman Kolte</h1>
-      <p>Staff Software Engineer — Infrastructure, Reliability &amp; Production Engineering</p>
-    </div>
-
-    <div class="hero-crossfade">
-
-    <div class="hero-layer" id="heroTerminal">
-      <div class="terminal">
-        <div class="terminal-bar">
-          <span class="terminal-dot r"></span>
-          <span class="terminal-dot y"></span>
-          <span class="terminal-dot g"></span>
-          <span class="terminal-title">abhiman@career — zsh — 80×24</span>
-        </div>
-        <div class="terminal-body">
-          <div id="bootLines" aria-live="polite"></div>
-        </div>
-      </div>
-      <div class="scroll-cue">scroll to run pipeline ▾</div>
-    </div>
-
-    <div class="hero-layer metrics-layer" id="heroMetrics" style="opacity:0;">
-      <div class="metrics-kicker">// career_impact.json</div>
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-value" data-numeric="-60" data-prefix="" data-suffix="%" data-final="-60%">0</div>
-          <div class="metric-label">change failure rate</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value" data-final="20min → 30s">0</div>
-          <div class="metric-label">on-call triage time</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value" data-numeric="9" data-prefix="" data-suffix="" data-final="9">0</div>
-          <div class="metric-label">change systems gated</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value" data-numeric="900" data-prefix="" data-suffix="+" data-final="900+">0</div>
-          <div class="metric-label">services onboarded</div>
-        </div>
-      </div>
-    </div>
-
-    </div>
-
-  </div>
-</section>
-
-<main class="wrap">
-
-  <!-- ===================== SUMMARY ===================== -->
-  <section id="manifest" class="reveal">
-    <div class="section-head">
-      <span class="tag">cat SUMMARY.md</span>
-      <h2>Abhiman Kolte</h2>
-      <p>Staff Software Engineer — Infrastructure, Reliability &amp; Production Engineering &middot; SF Bay Area, CA</p>
-    </div>
-    <p style="max-width:680px;margin:0 auto;text-align:center;color:var(--fg-dim);font-size:14.5px;line-height:1.75;">
-      Staff Software Engineer with 8+ years of software engineering experience, including 6+ years building reliability and developer
-      infrastructure at LinkedIn and Amazon. Created LinkedIn's change safety platform from scratch — a Go
-      and gRPC system now gating nine change agent systems, including the central deployment pipeline —
-      cutting change failure rate by over 60%. Also owns SLI/SLO practice and capacity planning for the org.
+    <p class="home-lead">
+      Eight years in software engineering, including six years building production infrastructure and reliability systems at LinkedIn and Amazon. I built LinkedIn's change safety platform in Go, gRPC, and Temporal to gate nine change systems and cut change failure rate by over 60%. I also own SLI/SLO practice and capacity planning for the org.
     </p>
-  </section>
-
-  <!-- ===================== PIPELINE (experience) ===================== -->
-  <section id="pipeline">
-    <div class="section-head reveal">
-      <span class="tag">.github/workflows/career.yml</span>
-      <h2>CI/CD — Career Pipeline</h2>
-      <p>Click <strong style="color:var(--accent)">run deploy</strong> on any stage to expand the job log.</p>
-    </div>
-
-    <div class="pipeline">
-      <div class="pipeline-rail" aria-hidden="true"></div>
-
-      <!-- LinkedIn -->
-      <div class="job reveal is-active" data-job-index="0">
-        <div class="job-node" aria-hidden="true"></div>
-        <div class="job-card">
-          <div class="job-head">
-            <div>
-              <div class="job-id">#a1e4c9d</div>
-              <div class="job-company">LinkedIn</div>
-              <div class="job-role">Staff Software Engineer, Production Engineering <span style="color:var(--fg-faint)">(promoted from Senior Software Engineer)</span></div>
-            </div>
-            <div class="job-meta">
-              Sunnyvale, CA<br>
-              Jun 2022 — Present
-              <div class="status-pill"><span class="dot"></span>ACTIVE &middot; 99.99% uptime</div>
-            </div>
-          </div>
-
-          <div class="deploy-cmd">
-            <span class="cmd-text"><span class="prompt">$</span> deploy --target=linkedin --role="Staff Software Engineer, Production Engineering"</span>
-            <button class="deploy-btn" type="button" data-deploy-btn aria-expanded="false">▶ run deploy</button>
-          </div>
-
-          <div class="stages">
-            <span class="stage-chip" data-stage="build">BUILD</span>
-            <span class="stage-chip" data-stage="test">TEST</span>
-            <span class="stage-chip" data-stage="deploy">DEPLOY</span>
-          </div>
-
-          <div class="projects-wrap">
-            <div class="projects-inner">
-              <div class="project">
-                <span class="project-title">Seatbelt — change safety platform for production deployments</span><span class="project-stack">Go · gRPC · Temporal</span>
-                <ul>
-                  <li>Created LinkedIn's change safety platform from scratch. Blocks production changes during system instability to prevent cascading failures — cut change failure rate by over 60% org-wide.</li>
-                  <li>Engineered the policy engine as a gRPC service sustaining thousands of requests/sec under a strict sub-300ms budget, inline in the critical path of every gated change.</li>
-                  <li>Designed a pluggable validator architecture so distributed teams author and own custom safety checks, moving safety policy to the engineers closest to each risk.</li>
-                  <li>Integrated the platform across nine change agent systems, including the central deployment pipeline, then led the migration off the legacy Deployment Policy Engine to unify safety standards org-wide.</li>
-                  <li>Built the rollout orchestrator on Temporal for durable, replay-safe execution across thousands of concurrent workflows, advancing one colo at a time with every transition re-checking the policy engine first.</li>
-                  <li>Fed centralized alerting and OpenTelemetry signals into that decision, so a critical alert on the deploying service pauses its rollout mid-flight even when the broader environment is healthy — catching regressions the deployment itself introduced.</li>
-                  <li>Eliminated race conditions during concurrent lock acquisition across independent deployment pipelines with a two-phase coordination protocol: a sync pre-check at workflow start plus async conflict detection at acquisition, inside a 5 second budget.</li>
-                  <li>Shipped a fail-open architecture with independent kill switches and a shadow-enforce ramp, so platform outages degrade gracefully rather than blocking deployments.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <span class="project-title">Functional test automation platform</span><span class="project-stack">Playwright · API probing</span>
-                <ul>
-                  <li>Built the platform behind automated functional verification at LinkedIn, covering Playwright web E2E flows and an API prober. Onboarded 900+ services — over half the microservice fleet — to automated API testing, and 50+ business-critical services to frontend testing.</li>
-                  <li>Made the suites callable at every stage of the change lifecycle: ad hoc before a pull request, as a pre-deploy gate, on a schedule for continuous monitoring, and inside canary — where a service's own tests run against the single host carrying the new version and trigger automatic rollback on failure.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <span class="project-title">Incident triage automation — agentic evidence collection &amp; RCA</span>
-                <ul>
-                  <li>Delivered a production agentic triage service that cut on-call investigation from 15–20 minutes down to under 30 seconds per failure.</li>
-                  <li>Built a multi-source evidence fusion layer correlating synthetic monitoring, L1 proxy logs (KQL), trace spans, and raw job logs into a grounded root-cause payload — keeping the endpoint deterministic and AI disabled for an orchestrating agent to call, with the retrieval strategy behind each decision recorded so every conclusion stays auditable.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <span class="project-title">SRE practice and tooling</span>
-                <ul>
-                  <li>Own SLI/SLO management, capacity planning, and service availability, running infrastructure at scale on Kubernetes and Terraform.</li>
-                  <li>Wrote Confetti, a benchmarking library that profiles the performance impact of configuration changes inside CI/CD pipelines.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Amazon Lab126 -->
-      <div class="job reveal" data-job-index="1">
-        <div class="job-node" aria-hidden="true"></div>
-        <div class="job-card">
-          <div class="job-head">
-            <div>
-              <div class="job-id">#9f7b2a1</div>
-              <div class="job-company">Amazon Lab126</div>
-              <div class="job-role">Software Development Engineer</div>
-            </div>
-            <div class="job-meta">
-              Sunnyvale, CA<br>
-              Nov 2020 — Jun 2022
-              <div class="status-pill"><span class="dot"></span>COMPLETE &middot; 99.99% uptime</div>
-            </div>
-          </div>
-
-          <div class="deploy-cmd">
-            <span class="cmd-text"><span class="prompt">$</span> deploy --target=amazon-lab126 --role="Software Development Engineer"</span>
-            <button class="deploy-btn" type="button" data-deploy-btn aria-expanded="false">▶ run deploy</button>
-          </div>
-
-          <div class="stages">
-            <span class="stage-chip" data-stage="build">BUILD</span>
-            <span class="stage-chip" data-stage="test">TEST</span>
-            <span class="stage-chip" data-stage="deploy">DEPLOY</span>
-          </div>
-
-          <div class="projects-wrap">
-            <div class="projects-inner">
-              <div class="project">
-                <span class="project-title">Monolith → microservices migration, core device platform</span>
-                <ul>
-                  <li>Owned architecture and delivery of a monolith to microservices migration for a core device platform, decomposing coupled subsystems into independently deployable services with defined API contracts, distributed tracing, and automated observability — holding 99.99% availability post-launch.</li>
-                  <li>Cut new pipeline onboarding from 8 weeks to 4 through self-service infrastructure automation and standardized deployment patterns.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- AWS -->
-      <div class="job reveal" data-job-index="2">
-        <div class="job-node" aria-hidden="true"></div>
-        <div class="job-card">
-          <div class="job-head">
-            <div>
-              <div class="job-id">#0c3d8e5</div>
-              <div class="job-company">Amazon Web Services</div>
-              <div class="job-role">Software Development Engineer</div>
-            </div>
-            <div class="job-meta">
-              Dallas, TX<br>
-              Jan 2020 — Nov 2020
-              <div class="status-pill"><span class="dot"></span>COMPLETE &middot; 100% uptime</div>
-            </div>
-          </div>
-
-          <div class="deploy-cmd">
-            <span class="cmd-text"><span class="prompt">$</span> deploy --target=amazon-web-services --role="Software Development Engineer"</span>
-            <button class="deploy-btn" type="button" data-deploy-btn aria-expanded="false">▶ run deploy</button>
-          </div>
-
-          <div class="stages">
-            <span class="stage-chip" data-stage="build">BUILD</span>
-            <span class="stage-chip" data-stage="test">TEST</span>
-            <span class="stage-chip" data-stage="deploy">DEPLOY</span>
-          </div>
-
-          <div class="projects-wrap">
-            <div class="projects-inner">
-              <div class="project">
-                <span class="project-title">Internal developer tooling</span>
-                <ul>
-                  <li>Shipped Python SDK abstractions for internal AWS developer tooling used by thousands of engineers.</li>
-                  <li>Built client-side permission validation for the object storage SDK that eliminated a class of runtime authorization failures.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Nisum -->
-      <div class="job reveal" data-job-index="3">
-        <div class="job-node" aria-hidden="true"></div>
-        <div class="job-card">
-          <div class="job-head">
-            <div>
-              <div class="job-id">#4d2f9b0</div>
-              <div class="job-company">Nisum</div>
-              <div class="job-role">Software Engineer Intern <span style="color:var(--fg-faint)">(Internship)</span></div>
-            </div>
-            <div class="job-meta">
-              Fremont, CA<br>
-              Jun 2018 — Aug 2018
-              <div class="status-pill"><span class="dot"></span>COMPLETE &middot; 100% uptime</div>
-            </div>
-          </div>
-
-          <div class="deploy-cmd">
-            <span class="cmd-text"><span class="prompt">$</span> deploy --target=nisum --role="Software Engineer Intern"</span>
-            <button class="deploy-btn" type="button" data-deploy-btn aria-expanded="false">▶ run deploy</button>
-          </div>
-
-          <div class="stages">
-            <span class="stage-chip" data-stage="build">BUILD</span>
-            <span class="stage-chip" data-stage="test">TEST</span>
-            <span class="stage-chip" data-stage="deploy">DEPLOY</span>
-          </div>
-
-          <div class="projects-wrap">
-            <div class="projects-inner">
-              <div class="project">
-                <span class="project-title">E-commerce promotions system — backend services</span><span class="project-stack">Java · Spring Boot</span>
-                <ul>
-                  <li>Reduced average API response time by 65% by implementing an application-layer caching strategy (EhCache) and resolving key performance bottlenecks in the REST API layer.</li>
-                  <li>Optimized the data layer by tuning the JDBC connection pooling strategy, which successfully reduced round-trip database latency by 15ms per request.</li>
-                  <li>Ensured system reliability and code quality by writing comprehensive unit tests (JUnit) and conducting performance load testing with JMeter before shipping to production.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Deutsche Bank -->
-      <div class="job reveal" data-job-index="4">
-        <div class="job-node" aria-hidden="true"></div>
-        <div class="job-card">
-          <div class="job-head">
-            <div>
-              <div class="job-id">#1a9c3f2</div>
-              <div class="job-company">Deutsche Bank</div>
-              <div class="job-role">Software Developer <span style="color:var(--fg-faint)">(Apprenticeship)</span></div>
-            </div>
-            <div class="job-meta">
-              Pune/Pimpri-Chinchwad Area<br>
-              Jan 2015 — Dec 2015
-              <div class="status-pill"><span class="dot"></span>COMPLETE &middot; 100% uptime</div>
-            </div>
-          </div>
-
-          <div class="deploy-cmd">
-            <span class="cmd-text"><span class="prompt">$</span> deploy --target=deutsche-bank --role="Software Developer"</span>
-            <button class="deploy-btn" type="button" data-deploy-btn aria-expanded="false">▶ run deploy</button>
-          </div>
-
-          <div class="stages">
-            <span class="stage-chip" data-stage="build">BUILD</span>
-            <span class="stage-chip" data-stage="test">TEST</span>
-            <span class="stage-chip" data-stage="deploy">DEPLOY</span>
-          </div>
-
-          <div class="projects-wrap">
-            <div class="projects-inner">
-              <div class="project">
-                <span class="project-title">QA automation frameworks — banking applications</span><span class="project-stack">Java · Selenium · HP UFT</span>
-                <ul>
-                  <li>Improved overall testing efficiency by 50% by developing a test automation framework from the ground up using Java and Selenium, significantly reducing manual regression testing hours.</li>
-                  <li>Ensured data integrity for critical financial transactions by performing rigorous backend database testing, writing complex SQL queries to validate data transformations and identify anomalies.</li>
-                  <li>Engineered automated test suites for both modern web (Selenium) and legacy desktop applications (HP UFT), establishing comprehensive test coverage across the bank's technology stack.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div class="home-actions">
+      <a class="btn-primary" href="/files/Abhiman_Kolte_Resume.pdf">Download resume (PDF)</a>
+      <a class="btn-secondary" href="/post/">Read the blog</a>
+      <a class="btn-secondary" href="https://github.com/abemurica" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn-secondary" href="https://linkedin.com/in/abhimank" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </section>
 
-  <!-- ===================== SKILLS ===================== -->
-  <section id="skills">
-    <div class="section-head reveal">
-      <span class="tag">cat SKILLS.md</span>
-      <h2>Skills</h2>
+  <section class="metrics-row reveal reveal-delay-1" aria-label="Selected impact">
+    <div class="metric-box">
+      <div class="metric-num">-60%</div>
+      <div class="metric-cap">Change failure rate across gated deployments</div>
     </div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="skill-card-head"><span class="dot"></span>Distributed Systems &amp; Backend</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Go</span><span class="skill-chip">gRPC / Protobuf</span><span class="skill-chip">Temporal</span><span class="skill-chip">Microservices</span><span class="skill-chip">API Design</span><span class="skill-chip">Concurrency</span><span class="skill-chip">Distributed Locking</span><span class="skill-chip">Idempotent APIs</span><span class="skill-chip">Deterministic Replay</span><span class="skill-chip">Multi-region / Multi-colo</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-head"><span class="dot"></span>Reliability &amp; Production Engineering</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Deployment &amp; Change Safety</span><span class="skill-chip">SLI/SLO Management</span><span class="skill-chip">Error Budgets</span><span class="skill-chip">Capacity Planning</span><span class="skill-chip">Incident Response</span><span class="skill-chip">On-call</span><span class="skill-chip">Postmortems</span><span class="skill-chip">Blast Radius Containment</span><span class="skill-chip">Progressive Delivery</span><span class="skill-chip">Fail-open Design</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-head"><span class="dot"></span>Infrastructure &amp; Observability</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Linux</span><span class="skill-chip">Kubernetes</span><span class="skill-chip">Docker</span><span class="skill-chip">Terraform</span><span class="skill-chip">Prometheus</span><span class="skill-chip">Grafana</span><span class="skill-chip">OpenTelemetry</span><span class="skill-chip">Distributed Tracing</span><span class="skill-chip">KQL / Kusto</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-head"><span class="dot"></span>AI for Reliability</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Agentic Triage</span><span class="skill-chip">Evidence-grounded RAG</span><span class="skill-chip">LLM Tool Integration</span><span class="skill-chip">GenAI Guardrails</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-head"><span class="dot"></span>Languages</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Go</span><span class="skill-chip">Python</span><span class="skill-chip">Java</span><span class="skill-chip">JavaScript</span><span class="skill-chip">Bash</span>
-        </div>
-      </div>
+    <div class="metric-box">
+      <div class="metric-num">20m &rarr; 30s</div>
+      <div class="metric-cap">On-call triage time per incident</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">9</div>
+      <div class="metric-cap">Change systems gated by Seatbelt</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">900+</div>
+      <div class="metric-cap">Microservices on automated API verification</div>
     </div>
   </section>
 
-  <!-- ===================== EDUCATION ===================== -->
-  <section id="education">
-    <div class="section-head reveal">
-      <span class="tag">cat EDUCATION.md</span>
-      <h2>Education</h2>
+  <section class="home-section reveal reveal-delay-2" id="experience">
+    <div class="section-top">
+      <h2>Experience</h2>
+      <a class="section-link" href="/files/Abhiman_Kolte_Resume.pdf">Full PDF &rarr;</a>
     </div>
-    <div class="edu-grid">
-      <div class="edu-card reveal">
-        <div class="degree">M.S. Computer Science</div>
-        <div class="school">Santa Clara University</div>
-        <div class="year">2019</div>
-      </div>
-      <div class="edu-card reveal">
-        <div class="degree">B.S. Computer Science</div>
-        <div class="school">Pune University</div>
-        <div class="year">2016</div>
-      </div>
+
+    <div class="role-list">
+      <article class="role-card">
+        <div class="role-head">
+          <div>
+            <h3 class="role-company">LinkedIn</h3>
+            <div class="role-title">Staff Software Engineer, Production Engineering (promoted from Senior)</div>
+          </div>
+          <div class="role-dates">Jun 2022 to Present &middot; Sunnyvale, CA</div>
+        </div>
+
+        <div class="role-group">
+          <div class="role-group-title">
+            <span>Seatbelt: change safety platform for production deployments</span>
+            <span class="stack-tag">Go &middot; gRPC &middot; Temporal</span>
+          </div>
+          <ul>
+            <li>Built LinkedIn's change safety platform from scratch to block production changes during system instability, cutting org-wide change failure rate by over 60%.</li>
+            <li>Built the inline gRPC policy engine sustaining thousands of requests per second inside a 300ms latency budget.</li>
+            <li>Designed a pluggable validator interface so service teams write and own safety checks close to their own failure modes.</li>
+            <li>Integrated nine change systems, including the central deployment pipeline, and led the migration off the legacy Deployment Policy Engine.</li>
+            <li>Built the rollout orchestrator on Temporal for replay-safe execution across thousands of concurrent workflows, advancing one colo at a time and re-checking health signals before every transition.</li>
+            <li>Wired centralized alerting and OpenTelemetry signals into the rollout gate so a critical alert on a deploying service pauses its rollout mid-flight even when the wider environment looks healthy.</li>
+            <li>Removed concurrent lock races across independent pipelines with a two-phase coordination protocol: synchronous pre-check at workflow start and asynchronous conflict detection at acquisition within a 5-second budget.</li>
+            <li>Added fail-open fallbacks, independent kill switches, and a shadow-to-enforce ramp so platform outages degrade cleanly without blocking deployments.</li>
+          </ul>
+        </div>
+
+        <div class="role-group">
+          <div class="role-group-title">
+            <span>Functional test automation platform</span>
+            <span class="stack-tag">Playwright &middot; API probing</span>
+          </div>
+          <ul>
+            <li>Built the automated verification platform covering Playwright web E2E suites and an API prober, onboarding 900+ microservices (over half the fleet) to API checks and 50+ critical services to frontend checks.</li>
+            <li>Wired test execution across pre-PR checks, pre-deploy gates, scheduled monitors, and canary verification against single canary hosts with automatic rollback on failure.</li>
+          </ul>
+        </div>
+
+        <div class="role-group">
+          <div class="role-group-title">
+            <span>Incident triage automation and SRE practice</span>
+            <span class="stack-tag">Agentic RCA &middot; KQL &middot; OpenTelemetry</span>
+          </div>
+          <ul>
+            <li>Built a production triage service that reduced on-call investigation from 15 to 20 minutes down to under 30 seconds per failure.</li>
+            <li>Built a deterministic multi-source evidence layer fusing synthetic monitors, L1 proxy logs (KQL), trace spans, and job logs into an auditable payload for an orchestrating agent, logging the retrieval strategy behind every result.</li>
+            <li>Own SLI/SLO tracking, capacity planning, and service availability on Kubernetes and Terraform, and wrote Confetti to benchmark configuration changes inside CI/CD pipelines.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role-card">
+        <div class="role-head">
+          <div>
+            <h3 class="role-company">Amazon Lab126</h3>
+            <div class="role-title">Software Development Engineer</div>
+          </div>
+          <div class="role-dates">Nov 2020 to Jun 2022 &middot; Sunnyvale, CA</div>
+        </div>
+        <ul>
+          <li>Led the migration of a monolithic Java device platform into independently deployable microservices with defined API contracts, distributed tracing, and automated monitoring, holding 99.99% availability after launch.</li>
+          <li>Cut new pipeline onboarding from eight weeks to four through self-service infrastructure automation and standardized deployment templates.</li>
+        </ul>
+      </article>
+
+      <article class="role-card">
+        <div class="role-head">
+          <div>
+            <h3 class="role-company">Amazon Web Services</h3>
+            <div class="role-title">Software Development Engineer</div>
+          </div>
+          <div class="role-dates">Jan 2020 to Nov 2020 &middot; Dallas, TX</div>
+        </div>
+        <ul>
+          <li>Built Python SDK abstractions for internal AWS developer tooling used by thousands of engineers.</li>
+          <li>Added client-side permission validation to the internal object storage SDK to catch authorization failures before runtime.</li>
+        </ul>
+      </article>
+
+      <article class="role-card">
+        <div class="role-head">
+          <div>
+            <h3 class="role-company">Nisum</h3>
+            <div class="role-title">Software Engineer Intern</div>
+          </div>
+          <div class="role-dates">Jun 2018 to Aug 2018 &middot; Fremont, CA</div>
+        </div>
+        <ul>
+          <li>Cut average REST API response time by 65% on a Java/Spring Boot promotions service using EhCache and query fixes.</li>
+          <li>Tuned JDBC connection pooling to trim database round-trip latency by 15ms per request, backed by JUnit tests and JMeter load runs.</li>
+        </ul>
+      </article>
+
+      <article class="role-card">
+        <div class="role-head">
+          <div>
+            <h3 class="role-company">Deutsche Bank</h3>
+            <div class="role-title">Software Developer (Apprenticeship)</div>
+          </div>
+          <div class="role-dates">Jan 2015 to Dec 2015 &middot; Pune, India</div>
+        </div>
+        <ul>
+          <li>Cut manual regression testing time by 50% by building automated web and desktop test suites in Java, Selenium, and HP UFT.</li>
+          <li>Wrote SQL validation checks to verify backend financial transaction data across releases.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
-  <!-- ===================== RECENT WRITING ===================== -->
-  <section id="writing">
-    <div class="section-head reveal">
-      <span class="tag">ls -lt content/post/ | head -n 3</span>
-      <h2>Recent Writing</h2>
-      <p>Engineering notes, performance profiling, and debugging write-ups. <a href="/post/" style="color:var(--accent);text-decoration:none;">Browse all posts &rarr;</a></p>
+  <section class="home-section" id="writing">
+    <div class="section-top">
+      <h2>Recent writing</h2>
+      <a class="section-link" href="/post/">All posts &rarr;</a>
     </div>
-    <div class="edu-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-      {{- range first 3 (where .Site.RegularPages "Section" "post").ByDate.Reverse }}
-      <a class="edu-card reveal" href="{{ .RelPermalink }}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+    <div class="post-grid">
+      {{- range first 4 (where .Site.RegularPages "Section" "post").ByDate.Reverse }}
+      {{- $summary := .Description | default (.Summary | plainify | truncate 140) -}}
+      <a class="post-card" href="{{ .RelPermalink }}">
         <div>
-          <div class="year" style="margin-bottom:6px;">{{ .Date.Format "Jan 2, 2006" }} &middot; {{ .ReadingTime }} min read</div>
-          <div class="degree" style="font-size:15.5px;line-height:1.35;">{{ .Title }}</div>
-          {{- with .Description }}<div class="school" style="margin-top:8px;font-size:13px;line-height:1.55;">{{ . | truncate 115 }}</div>{{- end }}
+          <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <span>&middot;</span>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
+          <h2>{{ .Title }}</h2>
+          <p>{{ $summary }}</p>
         </div>
-        <div class="year" style="color:var(--accent);">read post &rarr;</div>
+        <div class="card-foot">
+          <span>{{ .WordCount }} words</span>
+          <span class="card-arrow" aria-hidden="true">Read &rarr;</span>
+        </div>
       </a>
       {{- end }}
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact">
-    <div class="contact-block reveal">
-      <div class="contact-cmd">
-        <span class="prompt">$</span> contact --format=all<br>
-        <span style="color:var(--fg-dim)">email:</span>
-        <a href="mailto:abhiman@abhimankolte.com" id="emailLink">abhiman@abhimankolte.com</a>
-        <button type="button" id="copyEmailBtn" title="Copy email" style="background:none;border:none;color:var(--fg-faint);cursor:pointer;font-family:var(--mono);">⧉</button>
-        <span class="copy-note" id="copyNote">copied ✓</span>
+  <section class="home-section" id="skills">
+    <div class="section-top">
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h3>Distributed systems &amp; backend</h3>
+        <div class="chip-wrap">
+          <span class="chip">Go</span><span class="chip">gRPC / Protobuf</span><span class="chip">Temporal</span><span class="chip">Microservices</span><span class="chip">Distributed Locking</span><span class="chip">Idempotent APIs</span><span class="chip">Deterministic Replay</span><span class="chip">Multi-colo Rollouts</span>
+        </div>
       </div>
-      <div class="contact-links">
-        <a href="https://github.com/abemurica" target="_blank" rel="noopener">github</a>
-        <a href="https://linkedin.com/in/abhimank" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://leetcode.com/abhimanbhau/" target="_blank" rel="noopener">leetcode</a>
+      <div class="skill-box">
+        <h3>Reliability &amp; production engineering</h3>
+        <div class="chip-wrap">
+          <span class="chip">Change Safety</span><span class="chip">SLI / SLO</span><span class="chip">Error Budgets</span><span class="chip">Capacity Planning</span><span class="chip">Incident Response</span><span class="chip">Progressive Delivery</span><span class="chip">Fail-open Design</span>
+        </div>
       </div>
-      <div>
-        <a class="pdf-cta" href="/files/Abhiman_Kolte_Resume.pdf">⇩ download résumé (pdf)</a>
+      <div class="skill-box">
+        <h3>Infrastructure &amp; observability</h3>
+        <div class="chip-wrap">
+          <span class="chip">Linux</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">OpenTelemetry</span><span class="chip">KQL / Kusto</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <h3>Languages &amp; AI reliability</h3>
+        <div class="chip-wrap">
+          <span class="chip">Go</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Bash</span><span class="chip">Agentic Triage</span><span class="chip">Grounded RAG</span><span class="chip">GenAI Guardrails</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer class="site-foot">
-    build #20260825 &middot; deployed from main &middot; © <span id="copyrightYear">2026</span> Abhiman Kolte
-  </footer>
+  <section class="home-section" id="education">
+    <div class="section-top">
+      <h2>Education</h2>
+    </div>
+    <div class="edu-row">
+      <div class="skill-box">
+        <h3>M.S. in Computer Science</h3>
+        <p style="margin:0;color:var(--fg-muted);font-size:15px;">Santa Clara University &middot; 2019</p>
+      </div>
+      <div class="skill-box">
+        <h3>B.S. in Computer Science</h3>
+        <p style="margin:0;color:var(--fg-muted);font-size:15px;">Pune University &middot; 2016</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="home-section" id="contact" style="margin-bottom:0;">
+    <div class="contact-card">
+      <div>
+        <a class="contact-email" href="mailto:abhiman@abhimankolte.com">abhiman@abhimankolte.com</a>
+        <p style="margin-top:6px;">Open to conversations on production engineering, distributed systems, and reliability tooling.</p>
+      </div>
+      <div class="home-actions">
+        <a class="btn-secondary" href="https://github.com/abemurica" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-secondary" href="https://linkedin.com/in/abhimank" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-secondary" href="https://leetcode.com/abhimanbhau/" target="_blank" rel="noopener">LeetCode</a>
+      </div>
+    </div>
+  </section>
 </main>
-<script src="/resume/script.js" defer></script>
+
+{{- partial "blog-footer.html" . -}}
 </body>
 </html>

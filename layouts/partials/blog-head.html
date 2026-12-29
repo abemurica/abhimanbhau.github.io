@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
 {{- $title := .Title -}}
-{{- if not .IsHome -}}{{- $title = printf "%s — %s" .Title .Site.Title -}}{{- end -}}
-{{- $desc := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description -}}
+{{- if .IsHome -}}{{- $title = "Abhiman Kolte | Staff Software Engineer" -}}{{- else -}}{{- $title = printf "%s | %s" .Title .Site.Title -}}{{- end -}}
+{{- $desc := .Description | default (.Summary | plainify | truncate 160) | default "Staff Software Engineer working on production engineering, change safety, rollout orchestration, and observability." -}}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ .Params.author | default .Site.Params.author }}">
@@ -47,9 +47,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 
-<link rel="stylesheet" href="/css/blog-2026.css?v=20261228-4">
+<link rel="stylesheet" href="/css/blog-2026.css?v=20261228-5">
 
-{{- if and .IsPage (eq .Section "post") }}
+{{- if .IsHome }}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" "Abhiman Kolte"
+  "jobTitle" "Staff Software Engineer"
+  "url" "https://abhimankolte.com/"
+  "email" "mailto:abhiman@abhimankolte.com"
+  "sameAs" (slice "https://linkedin.com/in/abhimank" "https://github.com/abemurica" "https://leetcode.com/abhimanbhau/")
+-}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "post") }}
 {{- $ld := dict
   "@context" "https://schema.org"
   "@type" "BlogPosting"

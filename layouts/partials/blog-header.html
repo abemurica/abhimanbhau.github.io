@@ -1,13 +1,13 @@
 <header class="site-header">
   <div class="nav-inner">
-    <a class="brand" href="/post/" aria-label="Abhiman Kolte blog home">
+    <a class="brand" href="/" aria-label="Abhiman Kolte home">
       <span class="dot" aria-hidden="true"></span>
-      <span>abhiman</span><span class="dim">@</span><span>blog</span><span class="dim prompt-tail">:~$</span>
+      <span>Abhiman Kolte</span>
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
       <a href="/post/"{{ if eq .Section "post" }} aria-current="page"{{ end }}>Blog</a>
       <a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
-      <a href="/">Resume</a>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle dark/light theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
