@@ -29,7 +29,7 @@ This phone book web application supports creating, updating, and deleting contac
 
 ## Source code
 
-The complete source code is on [GitHub](https://github.com/abhimanbhau/CS6360-DB-PhoneBookApplication).
+The complete source code is on [GitHub](https://github.com/abemurica/Phonebook-application-PHP).
 
 ## User interface walkthrough
 

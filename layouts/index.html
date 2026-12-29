@@ -36,7 +36,7 @@
   "jobTitle": "Staff Software Engineer — Infrastructure, Reliability & Production Engineering",
   "url": "https://abhimankolte.com/",
   "email": "mailto:abhiman@abhimankolte.com",
-  "sameAs": ["https://linkedin.com/in/abhimank", "https://github.com/abhimanbhau", "https://leetcode.com/abhimanbhau/"]
+  "sameAs": ["https://linkedin.com/in/abhimank", "https://github.com/abemurica", "https://leetcode.com/abhimanbhau/"]
 }
 </script>
 </head>
@@ -446,6 +446,27 @@
     </div>
   </section>
 
+  <!-- ===================== RECENT WRITING ===================== -->
+  <section id="writing">
+    <div class="section-head reveal">
+      <span class="tag">ls -lt content/post/ | head -n 3</span>
+      <h2>Recent Writing</h2>
+      <p>Engineering notes, performance profiling, and debugging write-ups. <a href="/post/" style="color:var(--accent);text-decoration:none;">Browse all posts &rarr;</a></p>
+    </div>
+    <div class="edu-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      {{- range first 3 (where .Site.RegularPages "Section" "post").ByDate.Reverse }}
+      <a class="edu-card reveal" href="{{ .RelPermalink }}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <div class="year" style="margin-bottom:6px;">{{ .Date.Format "Jan 2, 2006" }} &middot; {{ .ReadingTime }} min read</div>
+          <div class="degree" style="font-size:15.5px;line-height:1.35;">{{ .Title }}</div>
+          {{- with .Description }}<div class="school" style="margin-top:8px;font-size:13px;line-height:1.55;">{{ . | truncate 115 }}</div>{{- end }}
+        </div>
+        <div class="year" style="color:var(--accent);">read post &rarr;</div>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+
   <!-- ===================== CONTACT ===================== -->
   <section id="contact">
     <div class="contact-block reveal">
@@ -457,7 +478,7 @@
         <span class="copy-note" id="copyNote">copied ✓</span>
       </div>
       <div class="contact-links">
-        <a href="https://github.com/abhimanbhau" target="_blank" rel="noopener">github</a>
+        <a href="https://github.com/abemurica" target="_blank" rel="noopener">github</a>
         <a href="https://linkedin.com/in/abhimank" target="_blank" rel="noopener">linkedin</a>
         <a href="https://leetcode.com/abhimanbhau/" target="_blank" rel="noopener">leetcode</a>
       </div>

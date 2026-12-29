@@ -30,7 +30,7 @@ When Apple announced the M1 Pro and M1 Max, they compared the integrated GPUs to
 
 ### Installation on M1 Mac
 
-I downloaded the official launcher from Mojang and installed `microsoft-openjdk` through Homebrew (see my [guide for installing Homebrew on macOS](https://abhimanbhau.github.io/aws/macos/setup-oh-my-zsh-macos/)). The installed version was `openjdk 17.0.5 2022-10-18 LTS`.
+I downloaded the official launcher from Mojang and installed `microsoft-openjdk` through Homebrew (see my [guide for installing Homebrew on macOS](/post/2020-01-27-setup-oh-my-zsh-macos/)). The installed version was `openjdk 17.0.5 2022-10-18 LTS`.
 
 I launched Minecraft with these JVM flags:
 

@@ -49,6 +49,6 @@ Platform and Reliability Engineer, Jan 2020 to Nov 2020 (Dallas, TX)
 
 ## Links
 
-- GitHub: [github.com/abhimanbhau](https://github.com/abhimanbhau)
+- GitHub: [github.com/abemurica](https://github.com/abemurica)
 - LinkedIn: [linkedin.com/in/abhimank](https://linkedin.com/in/abhimank)
 - LeetCode: [leetcode.com/abhimanbhau](https://leetcode.com/abhimanbhau/)

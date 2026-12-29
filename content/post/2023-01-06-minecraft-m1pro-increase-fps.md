@@ -18,7 +18,7 @@ On a 16-inch M1 Pro MacBook Pro, vanilla Minecraft Java Edition runs around 60 F
 
 ## Vanilla setup and baseline
 
-I installed the official Mojang launcher and Microsoft OpenJDK (`17.0.5 2022-10-18 LTS`) via Homebrew. If you need Homebrew set up first, see [this guide](https://abhimanbhau.github.io/aws/macos/setup-oh-my-zsh-macos/).
+I installed the official Mojang launcher and Microsoft OpenJDK (`17.0.5 2022-10-18 LTS`) via Homebrew. If you need Homebrew set up first, see [this guide](/post/2020-01-27-setup-oh-my-zsh-macos/).
 
 ### JVM flags
 

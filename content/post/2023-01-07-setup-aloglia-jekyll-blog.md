@@ -81,13 +81,13 @@ jobs:
           bundler-cache: true
 
       - name: Algolia Jekyll Bootstrap Action
-        uses: abhimanbhau/algolia-jekyll-bootstrap@v1
+        uses: abemurica/algolia-jekyll-bootstrap@v1
         with:
           API_KEY: '${{ secrets.ALGOLIA_ADMIN_API_KEY }}'
           # Ensure your _config.yml has the correct application_id and index_name
 ```
 
-On every push to `main`, this workflow checks out the repository on `ubuntu-latest`, installs Ruby 3.1 with Bundler caching, and runs [`abhimanbhau/algolia-jekyll-bootstrap@v1`](https://github.com/abhimanbhau/algolia-jekyll-bootstrap) to build the Jekyll site and push records to Algolia using `secrets.ALGOLIA_ADMIN_API_KEY`.
+On every push to `main`, this workflow checks out the repository on `ubuntu-latest`, installs Ruby 3.1 with Bundler caching, and runs [`abemurica/algolia-jekyll-bootstrap@v1`](https://github.com/abemurica/algolia-jekyll-bootstrap) to build the Jekyll site and push records to Algolia using `secrets.ALGOLIA_ADMIN_API_KEY`.
 
 ## Step 5: store the Admin API Key in GitHub Secrets
 

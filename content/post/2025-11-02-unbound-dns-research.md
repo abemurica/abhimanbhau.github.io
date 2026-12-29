@@ -20,7 +20,7 @@ toc: true
 
 I spent a few weeks benchmarking and tuning the Unbound DNS resolver on a GL.iNet Flint 2 (`GL-MT6000`) router running OpenWrt. The hardware is a MediaTek MT7986A quad-core ARMv8 chip with 1 GB of LPDDR4 RAM. With no hardware changes, tuning buffers, threads, timeouts, and cache warming moved throughput from 618 to 1,433 queries per second (2.32x), dropped median latency from 101 ms to 5.31 ms (94.7% lower), and raised cache hit rate from 0.92% to 36.9%.
 
-The benchmark scripts and configs live in [CacheBrew](https://github.com/abhimanbhau/CacheBrew) (MIT license).
+The benchmark scripts and configs live in [CacheBrew](https://github.com/abemurica/CacheBrew) (MIT license).
 
 ![Performance improvements across optimization phases](/images/unbound/performance_improvements.png)
 
@@ -40,7 +40,7 @@ Under a 5x stress test (500,000 domains), the router held a 97.1% success rate. 
 
 ## What CacheBrew includes
 
-CacheBrew consumes domain ranking CSVs from [stratarank-top1m](https://github.com/abhimanbhau/stratarank-top1m) and runs high-concurrency lookups against a target resolver.
+CacheBrew consumes domain ranking CSVs from [stratarank-top1m](https://github.com/abemurica/stratarank-top1m) and runs high-concurrency lookups against a target resolver.
 
 - `warm_dns_cache.sh` (Linux/macOS via GNU parallel and `dig`) and `WarmDNSCache.ps1` (Windows via `.NET` `Resolve-DnsName`) resolve 100,000 domains at 400 concurrent workers by default. Both report mean, median, standard deviation, P1 through P99.99 percentiles, latency buckets from 1 ms to 5 s, and IQR-based outliers.
 - `dns_ping_benchmark.sh` measures ICMP latency across 35 public DNS endpoints (Cloudflare, Quad9, NextDNS, OpenDNS, ControlD, Google DNS, Verisign) on IPv4 and IPv6 so you can separate network latency from resolver behavior before running DNS tests.
@@ -53,13 +53,13 @@ Download the two-column `rank,domain` CSV from the `stratarank-top1m` releases p
 
 ```bash
 curl -L -o composite_top1m.csv \
-  https://github.com/abhimanbhau/stratarank-top1m/releases/download/latest/composite_top1m.csv
+  https://github.com/abemurica/stratarank-top1m/releases/download/latest/composite_top1m.csv
 ```
 
 To generate it locally instead (5 to 15 minutes, ~4 GB RAM, ~500 MB disk):
 
 ```bash
-git clone https://github.com/abhimanbhau/stratarank-top1m.git
+git clone https://github.com/abemurica/stratarank-top1m.git
 cd stratarank-top1m
 pip install -r requirements.txt
 python3 generate_composite_top1m.py
@@ -99,7 +99,7 @@ brew install bind parallel bc
 Clone CacheBrew and mark the scripts executable:
 
 ```bash
-git clone https://github.com/abhimanbhau/CacheBrew.git
+git clone https://github.com/abemurica/CacheBrew.git
 cd CacheBrew
 chmod +x warm_dns_cache.sh dns_ping_benchmark.sh
 ```
@@ -255,6 +255,6 @@ Each configuration was tested across 3 to 5 runs of 100,000 domains directly on 
   title = {CacheBrew: DNS Cache Warming Performance Research},
   author = {Abhimanbhau},
   year = {2025},
-  url = {https://github.com/abhimanbhau/CacheBrew}
+  url = {https://github.com/abemurica/CacheBrew}
 }
 ```
