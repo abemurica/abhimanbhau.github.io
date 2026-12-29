@@ -1,0 +1,22 @@
+{{- $src := .Destination | safeURL -}}
+{{- $alt := .Text | plainify -}}
+{{- $file := path.Base .Destination -}}
+{{- $desc := index site.Data.image_descriptions $file -}}
+{{- $id := printf "img-desc-%s" ($file | urlize) -}}
+<figure class="blog-figure">
+  <img src="{{ $src }}"
+       alt="{{ $alt }}"
+       loading="lazy"
+       decoding="async"
+       {{- if $desc }} aria-describedby="{{ $id }}"{{- end }}
+       {{- with .Title }} title="{{ . }}"{{- end }}>
+  {{- if $alt }}
+  <figcaption>{{ $alt }}</figcaption>
+  {{- end }}
+  {{- if $desc }}
+  <details class="img-transcript" id="{{ $id }}">
+    <summary>Accessible text description</summary>
+    <div class="img-transcript-body">{{ $desc | markdownify }}</div>
+  </details>
+  {{- end }}
+</figure>

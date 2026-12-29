@@ -1,0 +1,101 @@
+profiling-triage-flow.png: |
+  Four-layer diagnostic pipeline before changing runtime code:
+  1. ModMeter reads final.redscripts, indexes compiled script files by internal record ID (0xCAFEBABE+), and separates main-thread script time from background worker threads.
+  2. Stutter recorder samples active threads only when a frame crosses the slow-frame threshold, isolating Cyber Engine Tweaks LuaJIT garbage collection pauses on CPU-bound 1440p drives.
+  3. Job logger hooks run-one-job (0x380FB40) and wait (0x3810460) to name which worker job ends each main-thread wait, identifying single-job stalls such as [U]/Navigation/Update and ruling out loading-thread caps.
+  4. Binary inspection checks cross-references and pool allocations directly in the game binary, locating the fixed GI lighting pool (kGiSlots / kGiBytes) and unread INI keys.
+  Dead ends ruled out by measurement: unread streaming INI keys (TimeLimitStreamedPerFrame and TimeLimitAttachingPerFrame), two 128 MB shadow maps sharing one backing address, and workers parked in ZwWaitForSingleObject (finished work, not spinning).
+
+dual-ccd-vcache.png: |
+  Side-by-side comparison of dual-CCD AMD 3D V-Cache processors (7900X3D, 7950X3D, 9900X3D, 9950X3D):
+  Left panel (Default Windows scheduling): Game threads run across both CCD 0 (Large L3 V-Cache) and CCD 1 (Standard L3), crossing the interconnect and losing cache locality.
+  Right panel (After BiggestL3() affinity mask): All game threads stay pinned on CCD 0 next to the large L3 cache while CCD 1 remains available to the OS. On single-CCD CPUs such as 7800X3D and 9800X3D, BiggestL3() returns 0 and leaves affinity unchanged.
+
+luajit-gc-pipeline.png: |
+  Timeline comparison of LuaJIT garbage collection inside Cyber Engine Tweaks:
+  Top row (Default LuaJIT collector): Incremental marking runs across Frame N and Frame N+1, followed by an un-splittable atomic step that walks the entire userdata linked list in a single frame, stalling on pointer-chasing cache misses before sweep resumes in Frame N+2.
+  Bottom row (With LuaGc.hpp): Step 1 hooks lj_udata_new to record new userdata pointers in g_made. Step 2 runs LookUp() slices during marking with _mm_prefetch to scan older nodes incrementally. Step 3 runs Check() to drop objects already marked before the atomic step. Step 4 executes a short atomic pass over only the remaining unmarked entries in order. A per-frame time cap lifts during loading screens when no frames are drawn, and call sites and block hashes are verified before patching.
+
+streamline-stale-hook.png: |
+  Two-column sequence showing the Streamline double-load crash with OptiScaler:
+  Left column (Without StaleHook.hpp): Pass 1 loads sl.dlss_g (2.14.16) at base address A; OptiScaler Detours-hooks slGetPluginFunction at A+0x5a390 and saves 6 prologue bytes; Streamline unloads all plugins and base A becomes MEM_FREE; Pass 2 loads bundled sl.dlss_g (2.14.1) at the same base A; OptiScaler runs unhookDlssg and writes 6 old bytes into A+0x5a390, corrupting the new plugin and crashing inside sl.interposer.
+  Right column (With StaleHook.hpp): Pass 1 and OptiScaler hook run normally; a hooked FreeLibrary import checks for the slGetPluginFunction export and immediately reserves base A via VirtualAlloc (PAGE_READWRITE); Pass 2 loads sl.dlss_g (2.14.1) at a new base B; unhookDlssg writes into unused memory at A while B stays intact and the game starts cleanly.
+
+lambda-hyperplane-eni.png: |
+  Three-stage AWS Lambda Hyperplane ENI lifecycle diagram:
+  Stage 1 (Shared callers): Multiple Lambda functions and published versions using the same Subnet and Security Group pair all reference the same ENI.
+  Stage 2 (Managed attachment): The ENI carries an ela-attach-* attachment owned by the Lambda service and connects to VPC resources (RDS, EC2, ElastiCache). Manual deletion fails with "You are not allowed to manage 'ela-attach' attachments."
+  Stage 3 (Cleanup lifecycle): Run AWS's ENI finder script to locate every referencing function and published version, delete or detach all references, and wait 20 to 40 minutes for Lambda to release and delete the ENI automatically (manual cleanup is only needed if the execution role was deleted first).
+
+api-gateway-semicolon.png: |
+  Two-row comparison of AWS API Gateway query string parsing:
+  Top row (Unencoded semicolon): Client sends /v1?q=abcd;20 -> API Gateway treats the semicolon as a parameter delimiter and splits the value -> Backend Lambda receives q = "abcd" with ";20" lost.
+  Bottom row (URL-encoded semicolon %3B): Client sends /v1?q=abcd%3B20 -> API Gateway passes the full token as a single parameter -> After URL decoding, the backend receives q = "abcd;20" intact.
+
+cloud9-cross-account.png: |
+  Two-account AWS migration workflow for an Ubuntu Cloud9 instance:
+  Source Account A: Step 1 starts from the existing Ubuntu EC2 instance (root volume /dev/sda1, projects in ~/environment). Step 2 creates an AMI and shares launch permission with Account B.
+  Destination Account B: Step 3 launches a new EC2 instance from the shared AMI with an SSH key pair. Step 4 opens Cloud9, selects "Create and run in remote server", and appends the Cloud9 public RSA key to ~/.ssh/authorized_keys. Step 5 sets the environment path to ~/environment so Cloud9 connects over SSH with previous projects intact, avoiding the /dev/sda1 vs /dev/xvda mount timeout.
+
+minecraft-m1pro-fps.png: |
+  Horizontal bar charts of Minecraft FPS on a 16-inch M1 Pro MacBook Pro (20-chunk render distance, OpenJDK 17, G1GC with 14 GB heap, all bars starting at zero):
+  Left panel (External QHD 2560x1440 monitor, general gameplay): Vanilla ~55-60 FPS; Fabric + Complementary Shaders (High) ~60-80 FPS; Fabric + Sodium / Lithium / Starlight ~160 FPS.
+  Right panel (Built-in display scaled 1920x1200, Fabric optimization stack without shaders): General gameplay ~200 FPS; Mob farm exploration 300+ FPS; Underground mining 470+ FPS. Performance held steady on battery.
+
+jekyll-algolia-pipeline.png: |
+  Two-lane architecture for automated Algolia search on a static Jekyll blog:
+  Top lane (Index write path, private Admin API Key): Pushing a new Markdown post under _posts/ to main triggers GitHub Actions (Ruby 3.1 + algolia-jekyll-bootstrap@v1 with secrets.ALGOLIA_ADMIN_API_KEY), which updates the Algolia index while honoring files_to_exclude.
+  Bottom lane (Search read path, public Search-Only API Key): Static GitHub Pages HTML embeds application_id and search_only_api_key from _config.yml; the visitor's browser sends read-only queries directly to Algolia and renders instant results with no backend server.
+
+stratarank-dowdall-pipeline.png: |
+  Three-column pipeline for stratarank-top1m weekly releases:
+  Left column (7 global sources and weights): Tranco 1.5x, CrUX 1.4x, Cisco Umbrella 1.3x, Majestic Million 1.2x, Cloudflare Radar 1.2x, DomCop 1.1x, BuiltWith 1.0x.
+  Middle column (Dowdall + stability bonus): 1. Download and normalize all seven lists in parallel. 2. Compute reciprocal rank score = weight / rank. 3. Compute weighted mean avg_score = sum(score) / sum(weight). 4. Apply multi-list stability bonus final = avg_score * (1 + (appearances - 1) * 0.1).
+  Right column (Generated CSVs): composite_top1m.csv (two-column rank,domain format for CacheBrew and allowlists) and composite_top1m_full.csv (adds composite_score and source appearance counts). Refreshed every Monday at 00:00 UTC via GitHub Actions.
+
+offline-binary-tests.png: |
+  Four standalone C++ offline test harnesses run before launching the game:
+  1. TestPatches.cpp maps the real game executable via LoadLibraryExW(..., DONT_RESOLVE_DLL_REFERENCES), runs startup patchers, and asserts patched offsets, range clamps, and SKIPPED guards.
+  2. TestStay.cpp loads a helper DLL with a sleeping thread, calls FreeLibrary, and verifies StayLoaded() (GetModuleHandleExW with PIN | FROM_ADDRESS) prevents the wake-up crash.
+  3. TestStaleHook.cpp loads real sl.interposer.dll and two sl.dlss_g versions, simulates a late 6-byte Detours unhook, and checks all five Streamline exports remain intact (plain: 3/3 crash; fixed: 0/3 crash).
+  4. TestNavJoin / TestLuaGc run original and replacement paths across thousands of random inputs (6,000 random tile joins -> 0 differing bytes, 4 deliberately injected bugs caught).
+
+windows-bench-harness.png: |
+  Three-stage automated Windows benchmarking and crash-triage pipeline:
+  Stage 1 (UI automation): Test-Menu samples four pixels on the red main-menu panel instead of fixed sleeps; Click-To resets the cursor to (0,0) and steps at constant speed to defeat Windows pointer acceleration; Vortex-deployed hard links are never overwritten in place.
+  Stage 2 (Telemetry capture): Invoke-Capture logs frame times and VRAM alongside Watch-Cpu (100 ns CPU ticks, working set, private bytes); Finish snapshots UserSettings.json and loaded module counts; drives alternate off/on/on/off segments.
+  Stage 3 (Post-run triage): dump.py is a 30-line pure-Python Windows minidump parser using struct to read Stream 4 (loaded modules), Stream 14 (unloaded modules), Stream 6 (exception + RIP/RSP), and Stream 3 (stack memory), mapping crash stacks to Module+RVA.
+
+clean-room-redscript.png: |
+  Two-panel comparison of clean-room redscript plugins:
+  Left panel (Horn Sense, HornSense.reds): Calling GetNPCsAroundObject(25.0) on a vehicle returned 0 NPCs while calling it on GetPlayer() returned 10 to 15. One search per honk queues weak NPC references into m_waiting and pops PerStep = 1 per scheduled tick via UnifiedPipeline_Every, filtering out quest, vendor, prevention, combat, and ragdolling NPCs.
+  Right panel (No Two Alike, NoTwoAlike.reds): Swaps duplicate crowd looks within 80m from Wardrobe.reds while leaving NPCs in view within 35m untouched. Tracks each NPC through a four-state machine (0 fine -> 1 needs swap -> 2 loading -> 3 verify) with stuck = true to prevent retry loops, and uses @if(ModuleExists("ModSettingsModule")) for optional Mod Settings compilation.
+
+static-blog-2026-arch.png: |
+  Four-pillar architecture of this Hugo 0.152.2 static blog:
+  1. Zero framework: Custom Hugo templates emit static HTML5 with one CSS file and one ~115-line vanilla JS file (0 npm runtime dependencies).
+  2. LLM and crawler support: Hugo custom output format generates /llms.txt automatically on every build alongside Schema.org BlogPosting and Person JSON-LD, RSS, and sitemap.xml.
+  3. Ergonomics: Soft dark contrast (#141821 dark canvas, #1b212d card surface, #d0d7e2 body prose, #7ab3fb steel-blue accent) delivers ~11.4:1 contrast to avoid astigmatism halation and LCD dark-crush while staying above WCAG AAA (7:1).
+  4. Visuals: Architecture diagrams are authored in HTML/CSS and rendered at 3840x2160 UHD via headless Edge at 2x device scale.
+
+series-p1-blackbox-rules.png: |
+  Two-panel summary of Part 1 black-box performance methodology:
+  Left panel (Five levers ordered by return on effort): 1. Stop doing unneeded work. 2. Cache repeated lookups. 3. Index linear scans. 4. Speed up existing hot paths. 5. Replace slow paths with drop-in bypasses only after live profiling confirms impact.
+  Right panel (Measurement discipline): Within-run interleaved A/B segments (OFF 60s, ON 60s, ON 60s, OFF 60s) reduce variance from several percent down to under 1%. Pinning the process to 4 non-V-Cache cores exposes CPU bottlenecks hidden by 4K GPU load on a 16-core X3D chip.
+
+series-p2-agent-fleet.png: |
+  Three-tier AI agent fleet architecture and failure-mode guardrails:
+  Tier 1 Director (Opus): Owns architecture, clean-room boundaries, diff review, local re-verification of wins, and quota control.
+  Tier 2 Builders (Sonnet): Work in isolated Git worktrees with short-lived sessions and mandatory offline PE/DLL/equivalence tests.
+  Tier 3 Scouts (Haiku): Run 18-way parallel probes against local harnesses and mechanical formatting/asset updates with zero GUI ownership.
+  Bottom guardrails: Failure mode 1 (Quota death: keep worktrees small so partial artifacts stay salvageable); Failure mode 2 (Modal hangs: wrap builds with hard timeouts); Failure mode 3 (Relayed auth: quote exact operator scope in worker briefs).
+
+series-p3-burst-scheduler.png: |
+  Two-panel architecture for EC2-style burst-credit frame scheduling:
+  Left panel (BudgetCore.hpp): 1. Dynamic frame budget derived from non-mod frame time: budget = clamp(0.132 * base_frame_ms, 0.5ms, 8.0ms) * load_factor. 2. Per-plugin burst-credit buckets let quiet plugins handle occasional spikes while deferring chronic hogs without dropping callbacks. 3. Four explicit modes: 0 Off, 1 Watch, 2 Balanced, 3 Strict.
+  Right panel (Safety invariants): GC starvation escape hatch (if State(g) == 2 || State(g) == 5 || g_putOff >= 4096 return false); per-frame CSV telemetry separating observation from enforcement; verifying first-party vs bundled helper library licenses and enforcing clean-room walls.
+
+firefox-tuning-benchmarks.png: |
+  Two-panel summary of Firefox user.js benchmarks on Windows 11 (7950X3D, RTX 4090, 4K 240 Hz QD-OLED, median of 3 rounds, bars starting at zero):
+  Left panel (Measured wins): 60 small files over HTTP/1.1 dropped from 423 ms (stock 6 connections) to 148 ms (tuned 20 connections), 65% faster; 240 Hz P99 frame pacing improved from 5.14 ms (frame_rate = 240) to 4.18 ms (frame_rate = -1), -0.96 ms jitter; Opening 7 tabs dropped from 290 ms to 277 ms (~4% faster).
+  Right panel (Silent gotchas): 1. Removing a line from user.js does not reset it because Firefox persists values into prefs.js. 2. uBlock Origin's default "Disable pre-fetching" resets speculative connections on every launch. 3. Five low-level cache chunk/buffer tweaks gave zero gain and were removed while keeping 4 GB disk and 512 MB RAM caches. 4. First paint, cached loads, and Speedometer showed no real difference once background apps were closed.
