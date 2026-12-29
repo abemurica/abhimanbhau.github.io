@@ -15,6 +15,8 @@ toc: true
 
 GitHub Pages serves Jekyll blogs as static HTML, so full-text search needs an external index. Algolia's free tier covers personal blogs, and a GitHub Action can update the index on every push.
 
+![Automated Algolia indexing and browser search flow for a Jekyll blog](/images/diagrams/jekyll-algolia-pipeline.png)
+
 ## Why Jekyll on GitHub Pages
 
 Jekyll compiles Markdown into static HTML, which loads fast and requires no database or backend server. Hosting it on GitHub Pages gives you free static hosting, Git version control for posts, Liquid templates and HTML includes for layouts, and build pipeline support for Sass, JavaScript minification, and image compression.

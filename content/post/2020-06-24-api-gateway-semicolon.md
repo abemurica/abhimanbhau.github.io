@@ -24,6 +24,8 @@ toc: true
 
 AWS API Gateway treats semicolons (`;`) in request URL query strings or path parameters as delimiters, which splits values before they reach backend integrations such as AWS Lambda.
 
+![How semicolons split API Gateway query parameters vs %3B encoding](/images/diagrams/api-gateway-semicolon.png)
+
 ## The limitation
 
 The [AWS API Gateway Known Issues](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-known-issues.html) documentation states:

@@ -66,6 +66,8 @@ I installed these mods in my Fabric profile along with any required dependencies
 
 ### Modded results
 
+![Minecraft FPS on a 16-inch M1 Pro MacBook Pro](/images/diagrams/minecraft-m1pro-fps.png)
+
 Without changing any individual mod settings, QHD frame rates on the same monitor and world nearly tripled:
 
 | Scenario         | Vanilla FPS (QHD) | Modded FPS (QHD) | Performance Increase |

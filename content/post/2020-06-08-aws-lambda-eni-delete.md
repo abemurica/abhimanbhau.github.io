@@ -24,6 +24,8 @@ toc: true
 
 When you try to delete an Elastic Network Interface (ENI) created by AWS Lambda, AWS blocks the action with an error about not being allowed to manage `ela-attach` attachments.
 
+![AWS Lambda Hyperplane ENI lifecycle and cleanup](/images/diagrams/lambda-hyperplane-eni.png)
+
 ### How AWS Lambda manages ENIs
 
 When a Lambda function runs in a VPC to access VPC resources such as RDS, EC2, or ElastiCache instances, the Lambda service creates Hyperplane ENIs in your account using the function's execution role. These ENIs improve performance and avoid scaling the ENI count with the number of concurrent Lambda executions.

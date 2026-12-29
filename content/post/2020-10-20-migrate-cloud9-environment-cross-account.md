@@ -24,6 +24,8 @@ toc: true
 
 The steps in this [migration guide](https://blog.ilearnaws.com/2020/07/25/how-do-i-move-a-cloud9-environment-from-one-aws-account-to-another/) do not work for Ubuntu-based Cloud9 instances. On Ubuntu, the root volume is mounted at `/dev/sda1`. Even if you adjust the mount point from `/dev/xvda` to `/dev/sda1`, the Cloud9 console gets stuck on connecting and times out.
 
+![Cross-account Ubuntu Cloud9 migration workflow via AMI and SSH](/images/diagrams/cloud9-cross-account.png)
+
 Use these steps instead:
 
 1. Create an AMI from the existing EC2 instance and update its permissions to share it with the second AWS account.
