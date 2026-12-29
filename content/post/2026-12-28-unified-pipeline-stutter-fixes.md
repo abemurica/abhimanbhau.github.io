@@ -18,24 +18,17 @@ toc: true
 
 Profiling a heavily modded Cyberpunk 2077 setup pointed away from graphics tweaks and toward runtime coordination. Redscript mods share the game's timer queue, Cyber Engine Tweaks (CET) Lua mods share one LuaJIT state, and hooking layers like OptiScaler interact with NVIDIA Streamline during startup.
 
-[Unified Pipeline](https://www.nexusmods.com/cyberpunk2077/mods/42569) grew out of fixing those bottlenecks without uninstalling mods or asking dozens of authors to rewrite working releases.
+[Unified Pipeline](https://www.nexusmods.com/cyberpunk2077/mods/42569) (now live at version 1.0.0 for game versions 2.51 and 2.5) grew out of fixing those bottlenecks without uninstalling mods or asking dozens of authors to rewrite working releases. The shared per-frame time budget is on by default in 1.0; "Keep rogue mods in line" is a separate experimental option that stays off by default.
 
-## Splitting LuaJIT's userdata walk in Cyber Engine Tweaks
+## Spreading LuaJIT's userdata walk in Cyber Engine Tweaks
 
-In CPU-bound 1440p captures, the stutter recorder repeatedly caught the main thread inside CET's LuaJIT garbage collector. LuaJIT collects incrementally most of the time, but one phase of its atomic step walks a linked list of every userdata object to handle finalizers. That walk cannot be split by default, and chasing pointers through tens or hundreds of thousands of objects stalls the frame on memory latency.
+In CPU-bound 1440p captures, the stutter recorder repeatedly caught the main thread inside CET's LuaJIT garbage collector. LuaJIT collects incrementally most of the time, but one phase of its final atomic step walks a linked list of every userdata object to handle finalizers. That walk cannot be split by default, and chasing pointers through tens or hundreds of thousands of objects stalls the frame on memory latency.
 
-`LuaGc.hpp` modifies CET's LuaJIT instance in memory without touching the file on disk. At install time it verifies expected call sites and a block hash; on an unrecognized CET version it disables itself.
+Unified Pipeline patches CET's LuaJIT instance in memory without touching the file on disk. At startup it verifies the target runtime and disables itself if checks fail.
 
-![Breaking up LuaJIT's userdata walk inside Cyber Engine Tweaks](/images/cp2077/luajit-gc-pipeline.png)
+![Spreading LuaJIT's userdata walk across frames](/images/cp2077/luajit-gc-pipeline.png)
 
-The fix relies on an invariant of the userdata chain: while the collector is marking or resting, nodes are prepended to the front of the list and nothing is removed from the middle.
-
-1. A hook on `lj_udata_new` appends newly created userdata objects to `g_made`.
-2. During marking, `LookUp()` walks the older portion of the list in small chunks and issues `_mm_prefetch` (`_MM_HINT_T0`) for the next node to hide cache misses.
-3. Before the atomic step runs, `Check()` prunes any object that has been marked during the cycle, keeping only unmarked candidates.
-4. The atomic step then traverses only those remaining entries in order, reading ahead with prefetch hints.
-
-A per-frame budget caps collector work while frames are actively presenting. When no frames are being drawn (such as loading screens), the cap lifts so collection catches up out of sight.
+The idea is straightforward: while the collector is still marking or resting, do most of the long walk ahead of time in small pieces across earlier frames, narrow the list down to objects that were not marked during the cycle, and let the final atomic step check only that short remainder in order. In my game, that brought the Lua memory cleanup freeze down from 63 ms to 6 ms. A per-frame cap limits collector work while frames are presenting, and lifts during loading screens when no frames are being drawn.
 
 ## Pacing script mod timers with a governor
 
@@ -107,4 +100,4 @@ When tested on real gameplay drives, individual joins were already tiny and the 
 
 ## Checking which mods still cost time
 
-Unified Pipeline writes two CSV reports (`UnifiedPipeline-lua-mods.csv` and `UnifiedPipeline-governor.csv`) covering per-frame Lua callbacks and paced redscript timers. They do not measure `Observe` hooks or every game system, so treat them as a starting point alongside the profiling workflow from the [previous post](/post/2026-12-28-profiling-modded-cyberpunk-2077/).
+Unified Pipeline writes several CSV reports covering per-frame Lua callbacks, paced redscript timers, and related runtime counters. An optional report, off by default, also measures the functions Lua mods hook. Use these reports alongside the profiling workflow from the [previous post](/post/2026-12-28-profiling-modded-cyberpunk-2077/). For the 1.0 shared time budget, mod classes (`VIP`, `Normal`, `Background`, `Never touch`), save-load timer fix, and test results, see [Part 3 of the black-box systems series](/post/2026-12-28-black-box-systems-part-3-burst-credit-scheduler/).

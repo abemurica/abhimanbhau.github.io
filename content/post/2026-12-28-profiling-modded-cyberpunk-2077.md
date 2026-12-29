@@ -30,19 +30,19 @@ Two large shadow maps looked like a duplicate allocation at a glance. Both point
 
 In-world screen canvases took significant uncompressed VRAM (some up to 4096x2048). Capping them might trim video memory, though resizing risks cropping or blurring signage and needs visual checks across districts.
 
-The global illumination lighting cache (`kGiSlots` at `0x500CB78` and `kGiBytes` at `0x500CB84` in game version 2.51) was different. The game reserved a fixed pool regardless of GPU or graphics preset, and city test drives left most of those slots empty. Shrinking that reservation frees VRAM without altering graphics settings.
+The global illumination lighting cache in game version 2.51 was different. The game reserved a fixed pool regardless of GPU or graphics preset, and city test drives left most of those slots empty. Shrinking that reservation frees VRAM without altering graphics settings.
 
 ## Building ModMeter and chasing the "(unknown)" bug
 
 To see whether redscript mods caused the hitches, I wrote a small RED4ext profiler called ModMeter. It reads the compiled script cache (`final.redscripts`), maps bytecode functions back to their source files, and records call timings per mod.
 
-The first real run labeled every mod `(unknown)`. I had indexed the file table by array position. The game indexes it by the numeric identifier stored inside each file record (`0xCAFEBABE` and up for modded files). Switching the lookup key fixed attribution and immediately showed which script mods were spending time on the main thread versus background worker threads.
+The first real run labeled every mod `(unknown)`. I had indexed the file table by array position. The game indexes it by the numeric identifier stored inside each file record. Switching the lookup key fixed attribution and immediately showed which script mods were spending time on the main thread versus background worker threads.
 
 Those captures also prompted a few small, lightweight redscript mods ([Horn Sense](https://www.nexusmods.com/cyberpunk2077/mods/42574), [No Two Alike](https://www.nexusmods.com/cyberpunk2077/mods/42673), [Daylight Driving](https://www.nexusmods.com/cyberpunk2077/mods/42675), and [Calm Crowd](https://www.nexusmods.com/cyberpunk2077/mods/42677)) before the focus shifted to runtime-level fixes in [FrameFix](https://www.nexusmods.com/cyberpunk2077/mods/42565) and [Unified Pipeline](https://www.nexusmods.com/cyberpunk2077/mods/42569).
 
 ModMeter also got a stutter recorder that captures what busy threads were doing during slow frames. That led to a false alarm: workers sitting in `ZwWaitForSingleObject` looked suspicious in stack summaries until I remembered what that wait means. Those threads had already finished their work and were parked, not spinning.
 
-To see what kept the main thread waiting, I added a job logger hooking the game's `run-one-job` (`0x380FB40`) and wait (`0x3810460`) routines. Recording the job name that ended each wait narrowed the focus down to two places: Cyber Engine Tweaks Lua garbage collection on 1440p CPU-bound runs, and occasional long single-job updates such as `[U]/Navigation/Update`.
+To see what kept the main thread waiting, I added a job logger hooking the game's job runner and wait loop. Recording the job name that ended each wait narrowed the focus down to two places: Cyber Engine Tweaks Lua garbage collection on 1440p CPU-bound runs, and occasional long single-job updates such as navigation updates.
 
 At 4K with path tracing, the GPU was the bottleneck during drives and script mods accounted for a minor slice of slow frames. The same mod list behaved differently depending on whether the CPU or GPU hit its limit first.
 
@@ -83,13 +83,14 @@ DWORD_PTR BiggestL3()
 
 When a dual-CCD X3D chip is detected, FrameFix pins the process to the V-Cache chiplet after launch and restores the previous affinity mask if the toggle is turned off through Mod Settings or `FrameFix.ini`.
 
-## Optional experiments and dead ends
+## Optional settings and test-only experiments
 
-FrameFix also carries switches that stay off by default because testing did not show broad gains:
+FrameFix includes two real settings that stay off by default because testing did not show broad gains:
 
-- `RayTracingKeepFrames` (`kRtKeep` at `0x4D370F0`) reduces how long unused ray tracing geometry remains cached.
-- `BoneChecksum` swaps an animation checksum routine for a faster variant (`PoseFast.hpp`), though fast CPUs showed little difference in frame rate.
-- `OneLoadingThread` tested restricting loading workers from two to one to reduce hitches. In the job logger traces, loading work rarely stacked across four or more workers during main-thread waits, so capping loading threads would not have fixed those stalls.
+- `RayTracingKeepFrames` reduces how long unused ray tracing geometry remains cached.
+- `BoneChecksum` swaps an animation checksum routine for a faster variant, though fast CPUs showed little difference in frame rate.
+
+I also ran a test-only experiment (`OneLoadingThread`, not exposed as a player setting) restricting loading workers from two to one to see whether that reduced hitches. In the job logger traces, loading work rarely stacked across four or more workers during main-thread waits, so capping loading threads would not have fixed those stalls.
 
 Every binary patch checks the target bytes before modifying memory and logs whether it applied, so a game update causes the plugin to skip itself instead of corrupting instructions.
 

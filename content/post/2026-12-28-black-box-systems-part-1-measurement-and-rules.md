@@ -3,7 +3,7 @@ title: "Directing AI agents on a black-box C++ system (Part 1): measurement, var
 date: 2026-12-28
 author: "Abhiman"
 draft: false
-description: "Why separate benchmark runs lie, how within-run A/B switching cuts noise below 1%, why flagship hardware hides CPU bottlenecks, and five rules for optimizing closed binaries."
+description: "Why separate benchmark runs lie, how within-run A/B switching reduces noise, why core parking broke a constrained-CPU test, and five rules for optimizing closed binaries."
 categories:
   - "Systems Engineering"
   - "Performance"
@@ -30,7 +30,7 @@ Early on, I tried the obvious workflow: run a 60-second benchmark with a change 
 
 That noise floor is lethal when you are hunting 3% to 8% CPU improvements. A noisy benchmark will convince you a dead patch works and bury a real win in variance.
 
-Switching to within-run interleaved A/B testing solved the problem. Every live test harness toggles the experimental feature on and off inside a single continuous session in balanced pairs (`off / on / on / off` across 50-second or 60-second windows) while logging synchronized QPC timestamps, per-frame durations, and process CPU ticks. Paired analysis across adjacent windows brought measurement precision down to roughly plus or minus 0.7%. Any change that could not beat that band was cut.
+Switching to within-run interleaved A/B testing solved the problem. Every live test harness toggles the experimental feature on and off inside a single continuous session in balanced pairs (`off / on / on / off` across 50-second or 60-second windows) while logging synchronized QPC timestamps, per-frame durations, and process CPU ticks. Paired analysis across adjacent windows keeps scene drift from skewing one side over the other.
 
 ## The flagship-hardware blind spot
 
@@ -38,10 +38,11 @@ Testing on a 16-core Ryzen 9 7950X3D paired with an RTX 4090 at 4K path tracing 
 
 Drop the resolution to 1440p without path tracing and the same plugin list behaves completely differently: LuaJIT garbage collection stalls and per-frame script bursts jump straight into the 99th percentile. Even then, a 16-core dual-CCD chip with 3D V-Cache masks thread contention that hits players on 8 GB GPUs or older quad-core laptops.
 
-To stop optimizing only for a flagship desktop, I started constraining the test machine deliberately:
+To stop optimizing only for an unconstrained flagship desktop, I tried pinning the game process to four non-V-Cache cores on the 7950X3D as a stand-in for a gaming laptop. That test was invalid. Windows had parked most of the cores on that chiplet, so the game received roughly two threads' worth of processor time and fell to about 21 fps.
 
-- Pinning the game process to **four non-V-Cache cores** reproduced the CPU contention of a mid-range gaming laptop or older quad-core desktop without needing a second physical rig.
-- Treating VRAM reductions as wins even when a 24 GB card showed zero frame-rate delta, because an 8 GB card spills over PCIe long before a 4090 notices.
+The valid constrained run used four V-Cache cores (eight threads), which is a narrower CPU budget on the same architecture, not a laptop stand-in. The lesson was basic: before trusting an affinity-pinned benchmark, check that the cores you pinned to are awake.
+
+I also treated VRAM reductions as wins even when a 24 GB card showed zero frame-rate delta, because an 8 GB card spills over PCIe long before a 4090 notices.
 
 ## Five rules for black-box optimization
 

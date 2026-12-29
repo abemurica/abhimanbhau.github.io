@@ -1,10 +1,10 @@
 profiling-triage-flow.png: |
   Four-layer diagnostic pipeline before changing runtime code:
-  1. ModMeter reads final.redscripts, indexes compiled script files by internal record ID (0xCAFEBABE+), and separates main-thread script time from background worker threads.
+  1. ModMeter reads final.redscripts, indexes compiled script files by internal record ID, and separates main-thread script time from background worker threads.
   2. Stutter recorder samples active threads only when a frame crosses the slow-frame threshold, isolating Cyber Engine Tweaks LuaJIT garbage collection pauses on CPU-bound 1440p drives.
-  3. Job logger hooks run-one-job (0x380FB40) and wait (0x3810460) to name which worker job ends each main-thread wait, identifying single-job stalls such as [U]/Navigation/Update and ruling out loading-thread caps.
-  4. Binary inspection checks cross-references and pool allocations directly in the game binary, locating the fixed GI lighting pool (kGiSlots / kGiBytes) and unread INI keys.
-  Dead ends ruled out by measurement: unread streaming INI keys (TimeLimitStreamedPerFrame and TimeLimitAttachingPerFrame), two 128 MB shadow maps sharing one backing address, and workers parked in ZwWaitForSingleObject (finished work, not spinning).
+  3. Job logger hooks the engine's job runner and wait loop to name which worker job ends each main-thread wait, identifying single-job stalls such as navigation updates and ruling out loading-thread caps.
+  4. Binary inspection checks cross-references and memory pools directly in the game binary, locating the fixed global illumination lighting pool and unread INI keys.
+  Dead ends ruled out by measurement: unread streaming INI keys (TimeLimitStreamedPerFrame and TimeLimitAttachingPerFrame), two large shadow maps sharing one backing address, and workers parked in ZwWaitForSingleObject (finished work, not spinning).
 
 dual-ccd-vcache.png: |
   Side-by-side comparison of dual-CCD AMD 3D V-Cache processors (7900X3D, 7950X3D, 9900X3D, 9950X3D):
@@ -13,8 +13,8 @@ dual-ccd-vcache.png: |
 
 luajit-gc-pipeline.png: |
   Timeline comparison of LuaJIT garbage collection inside Cyber Engine Tweaks:
-  Top row (Default LuaJIT collector): Incremental marking runs across Frame N and Frame N+1, followed by an un-splittable atomic step that walks the entire userdata linked list in a single frame, stalling on pointer-chasing cache misses before sweep resumes in Frame N+2.
-  Bottom row (With LuaGc.hpp): Step 1 hooks lj_udata_new to record new userdata pointers in g_made. Step 2 runs LookUp() slices during marking with _mm_prefetch to scan older nodes incrementally. Step 3 runs Check() to drop objects already marked before the atomic step. Step 4 executes a short atomic pass over only the remaining unmarked entries in order. A per-frame time cap lifts during loading screens when no frames are drawn, and call sites and block hashes are verified before patching.
+  Top row (Default collector): Incremental marking runs across Frame N and Frame N+1, followed by a single-frame stall during the final atomic step that walks the entire userdata chain at once, waiting on memory at every object before sweep resumes in Frame N+2.
+  Bottom row (With incremental pre-work): Earlier frames perform most of the userdata walk in small pieces while the collector is still marking, narrow the list down to unmarked objects before the final step, and leave a short final atomic pass over only the remaining entries in order. Applied in memory only after runtime checks, with the per-frame cap lifted during loading screens.
 
 streamline-stale-hook.png: |
   Two-column sequence showing the Streamline double-load crash with OptiScaler:
@@ -81,7 +81,7 @@ static-blog-2026-arch.png: |
 series-p1-blackbox-rules.png: |
   Two-panel summary of Part 1 black-box performance methodology:
   Left panel (Five levers ordered by return on effort): 1. Stop doing unneeded work. 2. Cache repeated lookups. 3. Index linear scans. 4. Speed up existing hot paths. 5. Replace slow paths with drop-in bypasses only after live profiling confirms impact.
-  Right panel (Measurement discipline): Within-run interleaved A/B segments (OFF 60s, ON 60s, ON 60s, OFF 60s) reduce variance from several percent down to under 1%. Pinning the process to 4 non-V-Cache cores exposes CPU bottlenecks hidden by 4K GPU load on a 16-core X3D chip.
+  Right panel (Measurement discipline): Within-run interleaved A/B segments (OFF, ON, ON, OFF) keep scene drift from skewing comparisons. Core-parking trap on a 7950X3D: pinning to four non-V-Cache cores failed because Windows had parked most cores on that chiplet, leaving roughly 2 threads of CPU time (~21 fps); the valid constrained run used four awake V-Cache cores (8 threads). Always verify pinned cores are awake.
 
 series-p2-agent-fleet.png: |
   Three-tier AI agent fleet architecture and failure-mode guardrails:
@@ -91,9 +91,9 @@ series-p2-agent-fleet.png: |
   Bottom guardrails: Failure mode 1 (Quota death: keep worktrees small so partial artifacts stay salvageable); Failure mode 2 (Modal hangs: wrap builds with hard timeouts); Failure mode 3 (Relayed auth: quote exact operator scope in worker briefs).
 
 series-p3-burst-scheduler.png: |
-  Two-panel architecture for EC2-style burst-credit frame scheduling:
-  Left panel (BudgetCore.hpp): 1. Dynamic frame budget derived from non-mod frame time: budget = clamp(0.132 * base_frame_ms, 0.5ms, 8.0ms) * load_factor. 2. Per-plugin burst-credit buckets let quiet plugins handle occasional spikes while deferring chronic hogs without dropping callbacks. 3. Four explicit modes: 0 Off, 1 Watch, 2 Balanced, 3 Strict.
-  Right panel (Safety invariants): GC starvation escape hatch (if State(g) == 2 || State(g) == 5 || g_putOff >= 4096 return false); per-frame CSV telemetry separating observation from enforcement; verifying first-party vs bundled helper library licenses and enforcing clean-room walls.
+  Two-panel summary of Unified Pipeline 1.0.0 (live for game 2.51 and 2.5; shared time budget on by default; "Keep rogue mods in line" remains a separate experimental option off by default):
+  Left panel (What shipped in 1.0.0): One time budget per frame for all mods (a small share of the frame, adjusted to load) where heavy mods wait a little when a frame is full and mods moving people or traffic have shorter waits; four per-mod classes (VIP, Normal, Background, Never touch); deadlock fix (never postponing required Lua collector steps and capping postponements per frame) and leftover save-load script timer fix.
+  Right panel (Verified 1.0 numbers on Ryzen 9 7950X3D + RTX 4090): Lua cleanup freeze 63 ms down to 6 ms; mod work per frame 3.03 ms down to 2.41 ms (about 20% less in a 1080p driving test limited to 6 cores on the same PC); traffic mod timer waits 54 ms down to 15 ms average (longest 280 ms down to 175 ms); save-load longest timer wait 405 s down to 0.3 s. Honest limits: shared budget came first in all three sessions by about 2 fps (within chance, no FPS gain promised), no FPS difference standing still, fewer stutters not proven yet, and the 2.5 build has not been run live yet.
 
 firefox-tuning-benchmarks.png: |
   Two-panel summary of Firefox user.js benchmarks on Windows 11 (7950X3D, RTX 4090, 4K 240 Hz QD-OLED, median of 3 rounds, bars starting at zero):
