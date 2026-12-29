@@ -33,7 +33,7 @@ home = ["HTML", "RSS", "LLMS"]
 
 [params]
   author = "Abhiman Kolte"
-  info = "Software Engineer at LinkedIn"
+  info = "Staff Software Engineer at LinkedIn"
   description = "Abhiman Kolte's personal website"
   keywords = "blog, developer, personal, software engineer, aws, gcp, java, python"
   tagline = "Architecting scalable cloud-native systems and leading high-performing engineering teams."
